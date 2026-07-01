@@ -1,0 +1,85 @@
+# scVI integration and label transfer
+
+Code for scVI integration and label transfer used to build the integrative
+HY-EA neuronal taxonomy. This is a mirror of the Code Ocean capsule
+`https://codeocean.allenneuraldynamics.org/capsule/8546569/tree` (an internal
+Allen Neural Dynamics instance, not publicly reachable), included here so the
+code is available alongside the rest of the HY-EA analysis. Paths such as
+`/data/...` and `/results/...` are the capsule's runtime mount points on Code
+Ocean.
+
+---
+
+This capsule is used for a dual-purpose: it optionally updates the marker index for a given query data (or alternatively, it can use a pre-existing "query  marker index" dataset for faster runtime), then it performs the mapping process on the query data.
+
+## How to Run
+The capsule can be run in one of two different configurations:
+1. (Query Data, Reference Marker Index) -> (Mapping Result, Query Marker Index)  
+2. (Query Data, Query Marker Index) -> (Mapping Result)  
+Note: You must have an existing Marker Index to run this capsule.
+
+In configuration #1, the capsule requires the query data, reference marker index (as created by the [Build Reference Marker Index](https://codeocean.allenneuraldynamics.org/capsule/1732580/tree) capsule), and original reference data. Running the script will result in both the mapping result, and the query data marker index (which can be re-used in configuration #2 with other query data from the same modality).
+
+In configuration #2, the capsule requires simply the query data, and the query marker index (created using configuration #1). The new query data does not have to be the same as was used when creating the marker index, but it must be from the same modality (contain the same set of marker genes identified in #1). In this configuration, running the script will simply result in creating the mapping result under `/results/HANN-MappingResult`.
+
+To choose which configuration the capsule runs in, simply attach the appropriate data assets before clicking "Reproducible Run". For example, to run in configuration #1, you'd need to attach the Query Data, Reference Marker Index, and Reference Data assets.
+
+## Input Data
+See above to figure out which data assets you should attach. The datasets are documented below:
+
+### Query Data
+*Folder Name:* `HANN-QueryData`
+*Contents:* `*.rda` (file can be named anything with `.rda` extension)
+
+Example: [HANN Mapping Query Data - 20230328](https://codeocean.allenneuraldynamics.org/data-assets/c9df77c0-2778-4869-a46f-74a564c2a36c/)
+
+### Reference Marker Index
+As created by the [Build Reference Marker Index](https://codeocean.allenneuraldynamics.org/capsule/1732580/tree) capsule.
+*Folder Name:* `HANN-MarkerIndex`
+*Contents:*
+* `nlevel4_marker_index/...`
+* `nlevel4_marker_index.rda`
+* `train.list.nlevel4_marker_index.rda`
+
+Example: [HANN Mapping - Reference Marker Index - AIT17.0_mouse - 2023-04-21](https://codeocean.allenneuraldynamics.org/data-assets/bb90ab77-2da6-40ec-80ab-83ecb7d66e94/)
+
+### Reference Data
+*Folder Name:* `HANN-ReferenceData`
+*Contents:*
+* `comb_de_parquet/` 
+* `cl.bin.rda`
+* `cl.clean.rda`
+* `cl.means.clean.rda`
+* `pairs.parquet`
+* `select.markers.short.rda`
+
+Example: [HANN Mapping Reference Data - AIT17.0 Mouse 5200](https://codeocean.allenneuraldynamics.org/data-assets/0f5c708f-349a-4951-b29f-3110269725c5/)
+
+### Query Marker Index
+As created by configuration #1 of this capsule.
+*Folder Name:* `HANN-MarkerIndex-Query`
+*Contents:*
+* `nlevel4_marker_index/...`
+* `nlevel4_marker_index.rda`
+* `train.list.nlevel4_marker_index.rda`
+
+
+## Output
+
+The output contains the following objects:
+
+* `map.freq`
+    * `cl` : all clusters a sample is mapped in N iterations of mapping with sub-sampled markers
+    * `freq` : frequencies a sample is mapped to each cluster, cl
+    * `dist`  : distance to cluster template centroid (mean marker gene count)
+    * `path.cor` : correlation of markers along the path of the hierarchy to the terminal node(cluster), in hierarchical mapping
+* `best.map.df`
+    * `best.cl`  : the cluster a sample is mapped with highest freq in map.freq
+    * `prob`     : probablity of a sample being mapped to best.cl cluster out of  N iterations
+    * `avg.dist` : distance to the template cluster mean
+    * `avg.path.cor` : correlation of markers along the path of the hierarchy to the terminal node(cluster), in hierarchical mapping
+    * `avg.cor`  : correlation to template cluster mean
+    * `cor.zscore` : z-normalized value of over avg.cor
+* `cl.df` : taxonomy cluster annotation matched by "cl" (mapped[["best.map.df"]]$best.cl)
+
+

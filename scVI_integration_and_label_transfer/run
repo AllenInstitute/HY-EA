@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -ex
+
+# This is the master script for the capsule. When you click "Reproducible Run", the code in this file will execute.
+
+# Batch query data
+# Rscript run_batch_query.py
+
+# Default pipelines
+# Rscript run_HANN_mapping.R "$@"
+# Rscript run_Seurat_v5_label_transfer.R "$@"
+python3 run_scVI.py
+# python3 run_scVI_pt2.py
+
+# K-folds Cross Validation
+# Rscript run_HANN_kfodl_build_taxonomy_kfold.R "$@"
+# Rscript run_HANN_kfold_build_index.R "$@"
+# Rscript run_HANN_kfold_mapping.R "$@"
+# Rscript run_Seurat_v5_kfold_cv.R "$@"
+
+# Integration Cross Validation
+# Rscript run_Seurat_v3_integration_cv.R "$@"
+
+# Hyperparameter tuning
+# python3 run_scVI_hyperparameter_tuning.py

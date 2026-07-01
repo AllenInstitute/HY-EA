@@ -1,0 +1,42 @@
+# macOS
+.DS_Store
+._*
+
+# MATLAB
+*.asv
+*.m~
+slprj/
+octave-workspace
+
+# R
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+*.rds
+*.rda
+*.RData
+
+# Supporting data files (not committed; see README "Supporting files")
+files/
+
+# Data (do not commit large/raw data; see README "Data availability")
+*.mat
+*.csv
+*.xlsx
+*.xls
+*.h5
+*.h5ad
+*.parquet
+
+# Figure artwork / large binaries (not code)
+*.ai
+*.psd
+
+# Outputs
+*.fig
+*.eps
+*.pdf
+*.png
+*.tif
+*.tiff
