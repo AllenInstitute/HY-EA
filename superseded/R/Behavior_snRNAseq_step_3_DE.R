@@ -1,9 +1,12 @@
 # Behavior_snRNAseq_step_3_DE.R
+# SUPERSEDED in the final revision; kept for the record only (see superseded/README.md).
+# This version ran the behavior DEGs through Libra::run_de. The final DEGs call edgeR
+# directly: R/final_revision/3_DEG/Step_5_DEG_v2.R.
 # Behavior + snRNA-seq pipeline, step 3: differential expression (edgeR).
 #
 # Part of the HY-EA analysis code (Allen Institute; MATLAB + R) accompanying
-# Kim et al., "Molecular, anatomical, and functional organization of neuronal
-# types in the hypothalamus and extended amygdala".
+# Kim et al., "Molecular and functional cell-type organization of the
+# hypothalamus and extended amygdala".
 # External data paths appear as placeholders ("path/to/...") - edit them to
 # your local paths. Scripts are section-based / run interactively and share a
 # workspace; see README for the recommended run order.

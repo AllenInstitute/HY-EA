@@ -28,12 +28,19 @@ files/
 *.h5
 *.h5ad
 *.parquet
+# ...except this small lookup table (scVI batch index -> dataset name)
+!R/final_revision/1_data_prep/scvi_batch_mapping.csv
+
+# Python
+__pycache__/
+*.pyc
 
 # Figure artwork / large binaries (not code)
 *.ai
 *.psd
 
 # Outputs
+Matlab/AS_v2/results/
 *.fig
 *.eps
 *.pdf

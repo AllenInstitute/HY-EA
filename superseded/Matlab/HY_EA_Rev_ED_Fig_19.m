@@ -1,9 +1,13 @@
 % HY_EA_Rev_ED_Fig_19.m
-% Extended Data Fig. 19: MERFISH DE (edgeR/MAST/Wilcoxon), binomial enrichment, Fos panels, heatmaps.
+% SUPERSEDED in the final revision; kept for the record only (see superseded/README.md).
+% Replaced by Matlab/final_revision/HY_EA_Rev_Fig_S19_v1_short.m. This version used the July
+% DEG results (Libra) and the fdr_bh-based activity-score results.
+% Extended Data Fig. 16c-d: Fos DE in behavior MERFISH (Wilcoxon rank-sum test) compared with the snRNA-seq DEGs (edgeR); heatmaps (16c) and counts of responsive supertypes (16d).
+% It takes the snRNA-seq DEG results from HY_EA_Rev_ED_Fig_17.m (July DE tables); see superseded/README.md.
 %
 % Part of the HY-EA analysis code (Allen Institute; MATLAB + R) accompanying
-% Kim et al., "Molecular, anatomical, and functional organization of neuronal
-% types in the hypothalamus and extended amygdala".
+% Kim et al., "Molecular and functional cell-type organization of the
+% hypothalamus and extended amygdala".
 % External data paths appear as placeholders ("path/to/...") - edit them to
 % your local paths. Scripts are section-based / run interactively and share a
 % workspace; see README for the recommended run order.
@@ -184,7 +188,7 @@ for m=1:2
 end
 title_heatmap = ['DE-' test_use ': ' GOI ' in ' cl_res data_type];
 
-%% ED Fig.19c (Fos)
+%% ED Fig. 16c (Fos)
 m=2; ind_clim = [-4 4];
 clear tmp_p;
 tmp_p(1,:) = info_GOI.Avg_FC_Multi(m,:);
@@ -199,7 +203,7 @@ s = struct(h);
 s.XAxis.TickLabelRotation = 90;
 title(title_heatmap);
 
-%% ED Fig.19c (AC)
+%% ED Fig. 16c (AC)
 m=1; ind_clim = [-4 4];
 
 l=7; ind_AP = 3;

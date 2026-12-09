@@ -1,9 +1,13 @@
 # HY_EA_Rev_Fig_S16_IEG_NN.R
+# SUPERSEDED in the final revision; kept for the record only (see superseded/README.md).
+# It wrote the July activity scores of non-neuronal cells (AC_PCA_1st, AC_PCA_SCT), which only
+# the superseded HY_EA_Rev_ED_Fig_16.m read. The final non-neuronal analysis
+# (Matlab/final_revision/run_AS_activity_NN.m) reads activity_scores_<IEG set>.csv files instead.
 # Extended Data Fig. 16: non-neuronal IEG activity-score analysis.
 #
 # Part of the HY-EA analysis code (Allen Institute; MATLAB + R) accompanying
-# Kim et al., "Molecular, anatomical, and functional organization of neuronal
-# types in the hypothalamus and extended amygdala".
+# Kim et al., "Molecular and functional cell-type organization of the
+# hypothalamus and extended amygdala".
 # External data paths appear as placeholders ("path/to/...") - edit them to
 # your local paths. Scripts are section-based / run interactively and share a
 # workspace; see README for the recommended run order.

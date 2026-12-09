@@ -1,9 +1,12 @@
 % HY_EA_Rev_ED_Fig_16.m
+% SUPERSEDED in the final revision; kept for the record only (see superseded/README.md).
+% This version adjusted P values with fdr_bh. The final non-neuronal activity-score
+% analysis uses Matlab/AS_v2, which uses its own Benjamini-Hochberg function (AS_lib.bh).
 % Extended Data Fig. 16 (non-neuronal cells): activity scores, DE, IEG expression, dot plots and heatmaps.
 %
 % Part of the HY-EA analysis code (Allen Institute; MATLAB + R) accompanying
-% Kim et al., "Molecular, anatomical, and functional organization of neuronal
-% types in the hypothalamus and extended amygdala".
+% Kim et al., "Molecular and functional cell-type organization of the
+% hypothalamus and extended amygdala".
 % External data paths appear as placeholders ("path/to/...") - edit them to
 % your local paths. Scripts are section-based / run interactively and share a
 % workspace; see README for the recommended run order.

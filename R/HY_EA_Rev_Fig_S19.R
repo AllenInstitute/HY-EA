@@ -1,9 +1,9 @@
 # HY_EA_Rev_Fig_S19.R
-# Extended Data Fig. 19: MERFISH analysis (proportions, DE).
+# Extended Data Fig. 16a-b: Fos expression on behavior MERFISH sections; Wilcoxon DE of Fos used in 16c-d.
 #
 # Part of the HY-EA analysis code (Allen Institute; MATLAB + R) accompanying
-# Kim et al., "Molecular, anatomical, and functional organization of neuronal
-# types in the hypothalamus and extended amygdala".
+# Kim et al., "Molecular and functional cell-type organization of the
+# hypothalamus and extended amygdala".
 # External data paths appear as placeholders ("path/to/...") - edit them to
 # your local paths. Scripts are section-based / run interactively and share a
 # workspace; see README for the recommended run order.
@@ -215,7 +215,7 @@ class.color <- setNames(
   class.df$class_id)
 
 ##############################
-## Gene expression plot (Fig.S19A)
+## Gene expression plot (ED Fig. 16a-b)
 ##############################
 GOI <- c("Fos")
 SOI <- c("777973.17","777976.14","777981.12","777974.01","777976.03","777980.01",

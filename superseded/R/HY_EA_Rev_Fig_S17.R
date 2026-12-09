@@ -1,9 +1,14 @@
 # HY_EA_Rev_Fig_S17.R
-# Extended Data Fig. 17: gene filtering and behavior DE result processing.
+# SUPERSEDED in the final revision; kept for the record only (see superseded/README.md).
+# It filtered the July (Libra) DE tables. The final DEGs come from
+# R/final_revision/3_DEG/Step_5_DEG_v2.R and are filtered in
+# Matlab/final_revision/HY_EA_Rev_Fig_S17_v3.m.
+# Behavior DEG tables filtered at fold change 1.5 (inputs for Extended Data Figs 11b and 14).
+# It reads the per-contrast DE tables of the July version (Libra); see superseded/README.md.
 #
 # Part of the HY-EA analysis code (Allen Institute; MATLAB + R) accompanying
-# Kim et al., "Molecular, anatomical, and functional organization of neuronal
-# types in the hypothalamus and extended amygdala".
+# Kim et al., "Molecular and functional cell-type organization of the
+# hypothalamus and extended amygdala".
 # External data paths appear as placeholders ("path/to/...") - edit them to
 # your local paths. Scripts are section-based / run interactively and share a
 # workspace; see README for the recommended run order.

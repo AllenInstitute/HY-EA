@@ -8,6 +8,15 @@ code is available alongside the rest of the HY-EA analysis. Paths such as
 `/data/...` and `/results/...` are the capsule's runtime mount points on Code
 Ocean.
 
+> **scVI model of the final manuscript.** The final revision retrained scVI on 6,000
+> highly variable genes, selected with dataset as the batch key by Case #1 of
+> `R/final_revision/1_data_prep/Step_3_scVI_data_prep_v3.R` (input file [●]). That model
+> was trained with scvi-tools 1.0.4 in the Code Ocean capsule "AIT21 HY-EA Integration
+> (new)_gene_filtered", run [●], commit [●]. Its training script is [●]. The scVI scripts
+> in this folder are earlier versions, kept for the record: `run_scVI.py` (input
+> `/data/HYEA_v4/HYEA.h5ad`, batch key `batch`), and `run_scVI_pt2.py` and
+> `run_scVI_hyperparameter_tuning.py` (HEAD reference data, 2,000 HVGs, no batch key).
+
 ---
 
 This capsule is used for a dual-purpose: it optionally updates the marker index for a given query data (or alternatively, it can use a pre-existing "query  marker index" dataset for faster runtime), then it performs the mapping process on the query data.

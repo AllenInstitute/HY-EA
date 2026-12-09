@@ -2,156 +2,276 @@
 
 Custom analysis code for the manuscript:
 
-> **Molecular, anatomical, and functional organization of neuronal types in the
-> hypothalamus and extended amygdala**
+> **Molecular and functional cell-type organization of the hypothalamus and extended amygdala**
 >
-> Dong-Wook Kim, Zizhen Yao, Tomomi Karigo, Cindy T. J. van Velthoven,
-> Michael Kunst, Changkyu Lee, Ning Wang, Delissa McMillen, Mengyu Liu,
-> Kathy Y. M. Cheung, Stefanos Stagkourakis, Aliya Abdelhak, Darren Bertagnolli,
-> Tamara Casper, Trangthanh Cardenas, Rushil Chakrabarty, Lindsey Ching,
-> Michael Clark, Scott Daniel, Rebecca Ferrer, Jessica Gloe, Jeff Goldy,
-> Junitta Guzman, Windy Ho, Katelyn James, Madhav Kannan, Naomi Martin,
-> Rachel McCue, Emma Meyerdierks, Josh Nagra, Beagan Nguy, Paul Olsen,
-> Elliot Phillips, Jacob Quon, Dana Rocha, Augustin Ruiz, Michael Tieu,
-> Amy Torkelson, Alex Tran, Anish Bhaswanth Chakka, Lauren Kruse,
-> Jeanelle Ariza Torres, Nick Dee, Jack Waters, Lydia Ng, Kimberly A. Smith,
-> Bosiljka Tasic, David J. Anderson\*, and Hongkui Zeng\*
+> Dong-Wook Kim, Zizhen Yao, Tomomi Karigo, Cindy T. J. van Velthoven, Michael Kunst,
+> Changkyu Lee, Ning Wang, Delissa McMillen, Mengyu Liu, Kathy Y.M. Cheung,
+> Stefanos Stagkourakis, Jineun Kim, Lindsey Salay, Lexi Zichen Zhou, Aliya Abdelhak,
+> Darren Bertagnolli, Tamara Casper, Trangthanh Cardenas, Rushil Chakrabarty,
+> Lindsey Ching, Michael Clark, Scott Daniel, Rebecca Ferrer, Jessica Gloe, Jeff Goldy,
+> Junitta Guzman, Windy Ho, Katelyn James, Atlas Jordan, Madhav Kannan, Naomi Martin,
+> Rachel McCue, Emma Meyerdierks, Josh Nagra, Beagan Nguy, Una Noski, Paul Olsen,
+> Elliot Phillips, Jacob Quon, Dana Rocha, Augustin Ruiz, Eric Thorland, Michael Tieu,
+> Amy Torkelson, Alex Tran, Anish Bhaswanth Chakka, Lauren Kruse, Jeanelle Ariza Torres,
+> Nick Dee, Jack Waters, Lydia Ng, Kimberly A. Smith, Bosiljka Tasic,
+> David J. Anderson\*, and Hongkui Zeng\*
 >
-> _Manuscript under review at Nature (2026)._ DOI to be added on publication.
+> _Nature_ (in revision, 2026). The DOI will be added on publication.
 
-**HY-EA** = the **hy**pothalamus and **e**xtended **a**mygdala. This study builds
-an integrative transcriptomic and spatial taxonomy of HY-EA neuronal cell types
-in the adult mouse brain, based on the AIT21 taxonomy (ABC atlas; Allen Brain
-Cell Whole Mouse Brain atlas), combining a reference scRNA-seq taxonomy, a "Behavior + snRNA-seq"
-dataset, 27 published external datasets, and whole-forebrain MERFISH datasets,
-and annotates cell types by behavioral activation (IEG expression), sex bias,
-and the distributed "HEAD" (Hypothalamic–Extended Amygdala Distributed) network.
+**HY-EA** = the **hy**pothalamus and **e**xtended **a**mygdala. The study integrates the
+Allen Brain Cell Whole Mouse Brain (ABC-WMB) transcriptomic and spatial reference atlas
+(AIT21 taxonomy) with 27 published single-cell/nucleus RNA-seq datasets and a new
+snRNA-seq dataset from mice performing seven innate behaviors. It presents a
+transcriptomic atlas of HY-EA neuronal cell types (6 classes, 73 subclasses,
+299 supertypes and 1,404 clusters), maps their spatial organization with MERFISH, and
+annotates cell types by behavioral activation (immediate early gene (IEG) activity
+scores), sex bias and the HEAD (Hypothalamic–Extended Amygdala Distributed) network.
 
-This repository holds the **MATLAB**, **R**, and **Python** code used for the
-data analysis and figure generation in the manuscript.
+This repository holds the **R**, **MATLAB** and **Python** code used for data analysis
+and figure generation. Figure numbers below (Fig., Extended Data (ED) Fig. and
+Supplementary (Suppl.) Fig.) follow the final manuscript.
+
+## Code for the final revision
+
+The final revision (October–November 2026) changed several analyses. Their code is in:
+
+- `R/final_revision/`: the R pipeline of the final revision, Step_1 to Step_7, as run on
+  the Allen Institute cluster. `1_data_prep/` holds QC and HANN mapping of the behavior
+  snRNA-seq data and the inputs for scVI integration (6,000 highly variable genes).
+  `2_label_transfer_QC/` holds random forest (RF) label transfer and the QC of its labels:
+  distance to the reference cluster centroid, averaged over 15 nearest neighbors found by
+  HNSW search with BiocNeighbors and z-scored within supertype. `3_DEG/` holds pseudo-bulk
+  DEGs between behavioral conditions (edgeR called directly). `4_activity_score/` holds
+  the activity scores per cell and their robustness to the composition of the IEG set;
+- `Matlab/AS_v2/`: functions for the differential activity-score analysis, i.e.
+  benchmarking of IEG sets, scores and effect-size cutoffs, the cell-level and
+  replicate-level tests (where P values are adjusted, Benjamini–Hochberg with its own
+  function, `AS_lib.bh`) and the robustness analyses. `Matlab/AS_v2/README.md` documents
+  them in detail;
+- `Matlab/final_revision/`: the MATLAB scripts of the final revision.
+  `HY_EA_submission_4_pre_v2.m` sets up the shared workspace. `run_AS_activity_v2.m`
+  (neurons) and `run_AS_activity_NN.m` (non-neuronal cells) run `Matlab/AS_v2` with the
+  settings used in the paper and export the tables for the activity-score figures.
+  `HY_EA_Rev_Fig_S14_v1.m`, `HY_EA_Rev_Fig_S17_v3.m` and `HY_EA_Rev_Fig_S19_v1_short.m`
+  make ED Figs 11, 14 and 16c–d. `Rebuttal_AS_gene_sub.m` tests the activity-score calls
+  with random subsets of the IEG set;
+- `Python/`: cross-modal enrichment of Fos responses (behavior snRNA-seq vs. behavior
+  MERFISH).
+
+Scripts of the July 2026 version of this repository that the final revision replaced
+are in [`superseded/`](superseded/README.md). They are kept for the record only and are
+not needed to reproduce the final results.
+
+### Analyses and code
+
+| Analysis | Code |
+| --- | --- |
+| Session setup of the R pipeline: packages, folder paths, taxonomy tables, IEG and other gene lists, condition and ROI levels | `R/final_revision/Step_0_Initialization.R` (lines 1–105) |
+| Summary numbers: overlap of the IEG sets (Venn diagram); replicates, libraries and cells per condition and ROI; genes and UMIs per AIT21 reference cell; sequencing depth of the behavior libraries | `R/final_revision/Step_0_Initialization.R` (lines 161–243) |
+| Behavior snRNA-seq: QC, HANN mapping and filtering of neurons and non-neuronal cells | `R/final_revision/1_data_prep/Step_1_HY_EA_Beh_snRNA-seq_QC_1st_v2.R`, `Step_2_HY_EA_Beh_snRNA-seq_QC_2nd_v2.R` |
+| Hierarchical (HANN) mapping to reference clusters | behavior snRNA-seq: `Step_1_HY_EA_Beh_snRNA-seq_QC_1st_v2.R`; `scVI_integration_and_label_transfer/` (`run_HANN_mapping.R` and its helpers) |
+| scVI inputs: AIT21 reference, behavior snRNA-seq and external datasets | `R/final_revision/1_data_prep/Step_3_scVI_data_prep_v3.R`; helpers in the same folder: `check_external_genes.R`, `aggregate_external_fixed.R`, `read_h5ad_parts.R`, `h5ad_to_seurat.R`, `add_obsm.R` |
+| scVI input: 6,000 highly variable genes, with dataset as the batch key | Case #1 of `R/final_revision/1_data_prep/Step_3_scVI_data_prep_v3.R`; per-dataset inputs: `R/HY_EA_Rev_Fig_S9_scVI_pre.R` |
+| scVI training | Code Ocean capsule; see `scVI_integration_and_label_transfer/README.md` |
+| RF label transfer (100 trees; up to 500 reference cells per cluster, seed 1) | `R/final_revision/2_label_transfer_QC/Step_4_RF_label_transfer_v3.R` (calls `run_RF.py`) |
+| Mapping quality: Euclidean distance to the reference cluster centroid, averaged over 15 nearest neighbors (HNSW search) and z-scored within supertype | `R/final_revision/2_label_transfer_QC/Step_4_RF_label_transfer_v3.R` with `cal_knn_avg_zscore_dist2cl_centroid_util_new.R`; `repair_zscores.R` recomputes the z-scores of saved results without a new kNN search |
+| UMAPs before and after scVI integration (uwot) | `R/final_revision/1_data_prep/umap_pipeline.R` |
+| Activity scores per cell (seven scores) | `R/final_revision/4_activity_score/Step_6_AS_benchmarking_v3.R` (neurons; the commented input lines at its top switch it to non-neuronal cells, all or per ROI) |
+| Benchmarking of IEG sets, scores and effect-size cutoffs | `Matlab/AS_v2/AS_benchmark.m`, `AS_benchmark_figures.m`, run by `Matlab/final_revision/run_AS_activity_v2.m` |
+| Cell-level and replicate-level differential activity-score tests | `Matlab/AS_v2/AS_activity.m`, `AS_lib.m`, run by `Matlab/final_revision/run_AS_activity_v2.m` (neurons) and `run_AS_activity_NN.m` (non-neuronal cells) |
+| Robustness of the calls: agreement of the two tests, nearby specifications, random subsets of the IEG set, nested cross-validation of the benchmark | `Matlab/AS_v2/AS_mode_agreement.m`, `AS_activity_compare.m`, `AS_call_support.m`, `AS_subsample_support.m`, `AS_lopo.m`; `R/final_revision/4_activity_score/Step_7_AS_IEG_subsampling.R`; `Matlab/final_revision/HY_EA_Rev_Fig_S14_v1.m`, `Rebuttal_AS_gene_sub.m` |
+| DEGs between behavioral conditions (pseudo-bulk, edgeR) | `R/final_revision/3_DEG/Step_5_DEG_v2.R`, `volcano_plot.R`; gene filtering and counts: `Matlab/final_revision/HY_EA_Rev_Fig_S17_v3.m` |
+| Behavior MERFISH: QC and Fos DE (Wilcoxon rank-sum test) | `R/HY_EA_Rev_Fig_S18.R`, `R/HY_EA_Rev_Fig_S19.R`; comparison with snRNA-seq: `Matlab/final_revision/HY_EA_Rev_Fig_S19_v1_short.m` |
+| Cross-modal enrichment of Fos responses | `Python/cross_modal_enrichment.py` |
+| De novo clustering of behavior snRNA-seq neurons | `R/HY_EA_Rev_Fig_S12.R` |
+
+The scripts in `R/final_revision/` are the versions run on the Allen Institute cluster.
+When they were added to this repository, their paths were replaced by `path/to/...`, the
+run settings below were set to the paper's run, and notes marked `NOTE` were added at the
+ends of some lines, so the line numbers are those of the versions that ran.
+
+- **Step_0.** Run lines 1–105 of `Step_0_Initialization.R` at the start of each R
+  session, before a Step script. They load the packages, set the folder paths, bind
+  reticulate to the `cirro38` conda environment, and define what the Step scripts use but
+  do not create: the taxonomy tables (including `anno.df.all`), the IEG lists,
+  `genes.IEGs`, `genes.sex`, `genes.qc`, `Behav.levels`, `roi.levels`, `roi_d.levels`,
+  `select.class.HY_EA` and `select.class.NN`. The cluster run read the taxonomy tables
+  from two Google Sheets; their links are placeholders here (`ssw`, `ssr`).
+- **scVI run.** The line `dat.name = ...; gname.scVI = ...; model.scVI = ...` selects the
+  scVI run. Step_0, Step_3 to Step_7 and the MATLAB setup
+  (`Matlab/final_revision/HY_EA_submission_4_pre_v2.m`) select the paper's run,
+  `F_xlarge_HVG` (`dat.name = "F"`, `gname.scVI = "HVG"`, `model.scVI = "xlarge"`); the
+  commented alternatives select other runs. In Step_3, Case #1 makes the 6,000-HVG input
+  and saves the list of the 6,000 genes (line 198, commented out in the cluster run).
+  Case #2, which made the marker-gene input of another run, is commented out.
+- **Step_4.** The RF step loops over all query datasets.
+- **Step_5.** Run once for each cell-type level, `ind_COI` = 1, 2 and 3 (subclass,
+  supertype and cluster). Its last block (lines 213–219) reads the results of all three.
+- **Step_6.** `scores_to_run <- NULL` computes all seven scores. A subset, for example
+  `"AS_SCT_PCA_all"`, adds those scores to existing score files.
+- **Sections run more than once.** Step_1 maps one dataset at a time (`i<-7` before the
+  HANN mapping); run lines 80–104 for datasets 1 to 7. In Step_1 and Step_2, the sections
+  marked Case #1 (HY-PAL, anterior) and Case #2 (HY-STR, posterior) are run in turn, once
+  per region, each with its own lines. In Step_2, lines 128–129 are uncommented in the
+  Case #1 pass, which ends there; the Case #2 pass runs to the end, and lines 135 and 141
+  merge the two regions.
+- **File names.** As saved, two inputs do not have the names under which the previous
+  step writes them. Step_3 reads `Multiome_behavior_HY_EA_F.h5ad` (line 168), which its
+  line 24 writes as `Multiome_behavior_HY_EA.h5ad`. Step_4 reads `Neuron_F.HY_EA_F.rda`
+  (line 259), which Step_2 writes as `Neuron_F.HY_EA.rda` (line 266). Rename the files,
+  or change these lines, so that they match. Step_4 also reads `HY_EA.AIT21_all_F.rda`
+  (line 170), which its commented-out lines 161–168 write; uncomment them for a first run.
+- **Python.** Step_3 (anndata, Scanpy) and Step_4 (`run_RF.py`: scikit-learn,
+  imbalanced-learn) call Python through reticulate. Step_0 binds reticulate to the
+  `cirro38` conda environment; Step_4 binds it again and checks that it has
+  imbalanced-learn.
+- **Helper files.** Step_1 sources `Mapping/HANN.R`, `HANN_build.R`, `HANN_utils.R` and
+  `HANN_prepareTaxonomy.R` from `fpath_R` (versions of the last two are in
+  `scVI_integration_and_label_transfer/`). Step_4 sources `R_Util_DW.R`, which is not in
+  this repository, and `read_h5ad_parts.R` (`1_data_prep/`) and
+  `cal_knn_avg_zscore_dist2cl_centroid_util_new.R` (`2_label_transfer_QC/`), also from
+  `fpath_R`.
 
 ## Repository layout
 
 ```
 .
-├── LICENSE            # Allen Institute Software License (2-clause BSD + non-commercial clause)
+├── LICENSE                 # Allen Institute Software License (2-clause BSD + non-commercial clause)
 ├── CITATION.cff
-├── .gitignore
-├── Matlab/            # MATLAB analysis & figure scripts (section-based; run cell-by-cell)
-├── R/                 # R analysis & figure scripts
-│   └── Source_file/   #   helper/utility functions sourced by the R scripts
-└── scVI_integration_and_label_transfer/
-                       # scVI integration & label-transfer code (Code Ocean capsule mirror; R + Python)
+├── R/
+│   ├── Fig_pre_DW.R        #   setup for the figure scripts in R/; run first
+│   ├── HY_EA_Rev_Fig_*.R   #   figure scripts (file names keep an earlier figure numbering; see tables)
+│   ├── Source_file/        #   helper functions sourced by the R scripts
+│   └── final_revision/     #   R pipeline of the final revision (Step_0 to Step_7)
+│       ├── Step_0_Initialization.R  # session setup (packages, paths, taxonomy, gene lists); summary numbers
+│       ├── 1_data_prep/          # Step_1-3: QC and HANN mapping of behavior snRNA-seq; scVI inputs
+│       ├── 2_label_transfer_QC/  # Step_4: RF label transfer; mapping-quality z-scores
+│       ├── 3_DEG/                # Step_5: pseudo-bulk DEGs (edgeR)
+│       └── 4_activity_score/     # Step_6-7: activity scores; IEG-subset robustness
+├── Matlab/
+│   ├── HY_EA_Rev_ED_Fig_8.m  # agreement between reference and published annotations (printed values only)
+│   ├── AS_v2/              #   differential activity-score analysis (MATLAB R2026a)
+│   └── final_revision/     #   setup, AS_v2 runs and figure scripts of the final revision
+├── Python/                 #   Python scripts
+├── scVI_integration_and_label_transfer/
+│                           #   Code Ocean capsule mirror: HANN mapping, scVI integration (R + Python)
+└── superseded/             #   scripts replaced in the final revision (not used for the final results)
 ```
+
+## Figures and scripts
+
+Script file names keep the figure numbering of an earlier version (for example,
+`R/HY_EA_Rev_Fig_S18.R` makes panels of ED Fig. 15). The second line of each script gives
+its figures in the final numbering.
+
+| Figure | Script(s) |
+| --- | --- |
+| Fig. 1a (UMAP) | `R/HY_EA_Rev_Fig_2_S1-3_UMAPs.R` |
+| Fig. 1f | `R/HY_EA_Rev_Fig_1.R` |
+| Fig. 2a; ED Figs 1a, 2a and 3a | `R/HY_EA_Rev_Fig_2_S1-3_Dend.R` |
+| Fig. 2b–g; ED Figs 1b–d, 2b–d and 3b–d | `R/HY_EA_Rev_Fig_2_S1-3_UMAPs.R` |
+| Fig. 3a–b | `R/HY_EA_Rev_Fig_3_UpSet.R` |
+| Fig. 3c–d | `R/HY_EA_Rev_Fig_3_MERFISH.R` (female sexual behavior) |
+| Differential activity scores of Fig. 3, Fig. 4d, Fig. 6a and ED Figs 10 and 12 | scores: `R/final_revision/4_activity_score/Step_6_AS_benchmarking_v3.R`; tests: `Matlab/AS_v2/`, run by `Matlab/final_revision/run_AS_activity_v2.m` |
+| Fig. 4a (counts) | `Matlab/final_revision/HY_EA_submission_4_pre_v2.m` |
+| Fig. 4c | `R/HY_EA_Rev_Fig_4_MERFISH.R` |
+| Fig. 6a (CCF heatmap) and 6b | `R/HY_EA_Rev_Fig_6.R` |
+| ED Figs 1e, 2e and 3e | `R/HY_EA_Rev_Fig_2_S1-3_MERFISH.R` |
+| ED Fig. 4b–c | `R/HY_EA_Rev_Fig_S4.R` |
+| ED Fig. 5a; Suppl. Fig. 1 | `R/HY_EA_Rev_Fig_S5-6.R` |
+| ED Fig. 6a | `R/final_revision/1_data_prep/umap_pipeline.R` |
+| ED Fig. 6b–c (RF probabilities and z-scored distances) | values: `R/final_revision/2_label_transfer_QC/Step_4_RF_label_transfer_v3.R` |
+| ED Figs 7–8 (confusion matrices) | `R/HY_EA_Rev_Fig_S9_scVI_post.R` |
+| ED Fig. 9c–d (cells and neurons retained by QC) | `R/final_revision/1_data_prep/Step_1_HY_EA_Beh_snRNA-seq_QC_1st_v2.R`, `Step_2_HY_EA_Beh_snRNA-seq_QC_2nd_v2.R` |
+| ED Fig. 11 | `Matlab/final_revision/HY_EA_Rev_Fig_S14_v1.m`; robustness functions in `Matlab/AS_v2/` |
+| ED Fig. 13a | scores: [●] (candidate: `R/final_revision/4_activity_score/Step_6_AS_benchmarking_v3.R` with its non-neuronal input lines); tests: `Matlab/AS_v2/`, run by `Matlab/final_revision/run_AS_activity_NN.m` |
+| ED Fig. 13b–e | `R/HY_EA_Rev_Fig_S16_MERFISH.R` |
+| ED Fig. 14 | `R/final_revision/3_DEG/Step_5_DEG_v2.R`; `Matlab/final_revision/HY_EA_Rev_Fig_S17_v3.m` |
+| ED Fig. 15b–c | `R/HY_EA_Rev_Fig_S18.R` |
+| ED Fig. 16a–b | `R/HY_EA_Rev_Fig_S19.R` |
+| ED Fig. 16c–d | `Matlab/final_revision/HY_EA_Rev_Fig_S19_v1_short.m`; enrichment statistics (16d): `Python/cross_modal_enrichment.py` |
+| ED Fig. 17 | `R/HY_EA_Rev_Fig_S21.R` |
+| ED Fig. 18a–c (river plots) | `R/HY_EA_Rev_Fig_S22.R` |
+| Suppl. Fig. 2 | `R/HY_EA_Rev_Fig_S8.R` |
+| Suppl. Fig. 3 | `R/HY_EA_Rev_Fig_S12.R` |
+| Suppl. Fig. 6 | `R/HY_EA_Rev_Fig_S20.R` |
 
 ## Data paths
 
-Scripts read/write data through **placeholder paths written as `path/to/...`**
-(e.g. `readtable('path/to/meta_NN_F.HY_EA_AIT21.csv')`). Edit these to point at
-your local copies of the data before running. Input/intermediate data are not
-stored in this repository — see *Data availability* and *Supporting files*.
+Scripts read and write data through **placeholder paths written as `path/to/...`**
+(for example `read.csv("path/to/st.df.act_rf.csv")`). Edit them to point at your local
+copies of the data before running. Input and intermediate data are not stored in this
+repository; see *Data availability* and *Supporting files*. Paths such as `/data/...`,
+`/results/...`, `/code/...` and `/root/capsule/...` are the runtime paths of Code Ocean
+capsules.
 
-## MATLAB scripts
+The scripts are run interactively and share a workspace:
 
-Section-based scripts (run cell-by-cell with `Ctrl+Enter`); many sections reuse
-variables created by earlier scripts, so order matters.
-
-| Script | Figure(s) | What it does |
-| --- | --- | --- |
-| `Matlab/HY_EA_Rev_Fig_3_ED_Fig_14_step_1.m` | Fig. 3, ED Fig. 14 (step 1) | Loads the AIT21 taxonomy (ABC atlas) and metadata, builds indices/color palettes, ingests reference info and normalized data. **Run first.** |
-| `Matlab/HY_EA_Rev_Fig_3_ED_Fig_14_step_2.m` | Fig. 3, ED Fig. 13–14 (step 2) | Activity-score computation and plots/exports; DE with IEG sets. Requires the step-1 workspace. |
-| `Matlab/HY_EA_Rev_ED_Fig_8.m` | ED Fig. 8 | Cross-dataset cell-type prediction comparison. |
-| `Matlab/HY_EA_Rev_ED_Fig_15.m` | ED Fig. 15 | Activity-score dot plots (supertype and cluster). |
-| `Matlab/HY_EA_Rev_ED_Fig_16.m` | ED Fig. 16 | Non-neuronal cells: activity scores, DE, IEG expression, dot plots and heatmaps. |
-| `Matlab/HY_EA_Rev_ED_Fig_17.m` | ED Fig. 17 | Mito/OXPHOS gene filtering, per-behavior cluster filtering, DE result analysis. |
-| `Matlab/HY_EA_Rev_ED_Fig_19.m` | ED Fig. 19 | MERFISH DE (edgeR/MAST/Wilcoxon results), binomial enrichment, Fos panels, heatmaps. |
-
-## R scripts
-
-Run interactively; scripts share a workspace. `Fig_pre_DW.R` sets up the common
-objects, packages and (placeholder) data paths that the other scripts reuse.
-Helper functions live in `R/Source_file/` and are `source()`-d by the scripts.
-
-**Behavior + snRNA-seq pipeline**
-
-| Script | Step |
-| --- | --- |
-| `R/Fig_pre_DW.R` | Setup / preprocessing. **Run first.** |
-| `R/Behavior_snRNAseq_step_1_pre_QC.R` | Step 1 — pre-QC preparation |
-| `R/Behavior_snRNAseq_step_2_QC.R` | Step 2 — quality control / filtering |
-| `R/Behavior_snRNAseq_step_3_DE.R` | Step 3 — differential expression (edgeR) |
-| `R/Behavior_snRNAseq_step_4_activity_score.R` | Step 4 — IEG activity-score analysis |
-
-**Figure scripts**
-
-| Script | Figure(s) |
-| --- | --- |
-| `R/HY_EA_Rev_Fig_1.R` | Fig. 1 — overview / summary panels |
-| `R/HY_EA_Rev_Fig_2_S1-3_Dend.R` | Fig. 2, ED Figs. 1–3 — dendrogram |
-| `R/HY_EA_Rev_Fig_2_S1-3_MERFISH.R` | Fig. 2, ED Figs. 1–3 — MERFISH panels |
-| `R/HY_EA_Rev_Fig_2_S1-3_UMAPs.R` | Fig. 2, ED Figs. 1–3 — UMAPs / constellation plots |
-| `R/HY_EA_Rev_Fig_3_MERFISH.R` | Fig. 3 — Behavior + MERFISH |
-| `R/HY_EA_Rev_Fig_3_UpSet.R` | Fig. 3 — UpSet plot of activated cell-type overlaps |
-| `R/HY_EA_Rev_Fig_4_MERFISH.R` | Fig. 4 — sex-dominant types, forebrain MERFISH |
-| `R/HY_EA_Rev_Fig_6.R` | Fig. 6 — HEAD network |
-| `R/HY_EA_Rev_Fig_S4.R` | ED Fig. 4 — transcription-factor expression |
-| `R/HY_EA_Rev_Fig_S5-6.R` | ED Figs. 5–6 — anatomical cell-type composition |
-| `R/HY_EA_Rev_Fig_S7.R` | ED Fig. 7 — scVI integration diagnostics |
-| `R/HY_EA_Rev_Fig_S8.R` | ED Fig. 8 — reference vs. RF-transferred labels |
-| `R/HY_EA_Rev_Fig_S9_scVI_pre.R`, `_scVI_post.R` | ED Fig. 9 — scVI prep and RF label transfer |
-| `R/HY_EA_Rev_Fig_S12.R` | ED Fig. 12 |
-| `R/HY_EA_Rev_Fig_S15.R` | ED Fig. 15 |
-| `R/HY_EA_Rev_Fig_S16_IEG_NN.R` | ED Fig. 16 — non-neuronal IEG activity scores |
-| `R/HY_EA_Rev_Fig_S16_MERFISH.R` | ED Fig. 16 — non-neuronal MERFISH / proportions |
-| `R/HY_EA_Rev_Fig_S17.R` | ED Fig. 17 — gene filtering / behavior DE processing |
-| `R/HY_EA_Rev_Fig_S18.R` | ED Fig. 18 — MERFISH analysis |
-| `R/HY_EA_Rev_Fig_S19.R` | ED Fig. 19 — MERFISH analysis (proportions, DE) |
-| `R/HY_EA_Rev_Fig_S20.R` | ED Fig. 20 — MERFISH analysis |
-| `R/HY_EA_Rev_Fig_S21.R` | ED Fig. 21 |
-| `R/HY_EA_Rev_Fig_S22.R` | ED Fig. 22 — per-sex cell proportions |
-
-**Helper functions** (`R/Source_file/`): `plot_constellation.R`, `umap.R`,
-`reduceDimension_plot.R`, `merfish_plot.R`, `merfish_plot_outline.R`,
-`group_dot_plot_legend.R`, `modified_add_group_xpos.R`,
-`cal_knn_avg_zscore_dist2cl_centroid_util_DW.R`.
-
-> Each script begins with a header comment describing its purpose. Some Extended
-> Data figure descriptions above are brief placeholders — refine as needed.
-
-## scVI integration and label transfer
-
-The `scVI_integration_and_label_transfer/` folder contains the R and Python
-code for **scVI integration and label transfer for building the integrative
-HY-EA neuronal taxonomy**. It is a mirror of a Code Ocean capsule
-(`https://codeocean.allenneuraldynamics.org/capsule/8546569/tree`) hosted on an
-internal Allen Neural Dynamics instance that is not publicly reachable, so the
-code is included here directly. Paths such as `/data/...` and `/results/...` in
-those scripts are the capsule's runtime mount points on Code Ocean. See that
-folder's own `README.md` for how the capsule is run.
+- **R.** For the figure scripts in `R/`, run `R/Fig_pre_DW.R` first. It loads the
+  packages, taxonomy tables, gene lists (including the IEG sets) and reference objects
+  that they use. For the scripts in `R/final_revision/`, run lines 1–105 of
+  `R/final_revision/Step_0_Initialization.R` first instead. It also sets `fpath_out_new`
+  (the project folder that holds `Data/` and `Analysis/`) and `fpath_R` (the folder of
+  the R helper files).
+- **MATLAB.** Add `Matlab/AS_v2` to the path and set the project folder in
+  `AS_lib.paths()`, or pass the input files as options (see `Matlab/AS_v2/README.md`).
+  In `Matlab/final_revision/`, run `HY_EA_submission_4_pre_v2.m` first: it sets the
+  project folder (`fpath`) and loads the workspace that the other scripts use
+  (`run_AS_activity_NN.m` sets up its own).
 
 ## Supporting files
 
-The analysis also uses a set of supporting files (color palettes, taxonomy
-tables, UMAP coordinates, marker/gene lists, activity-score tables, CCF ontology,
-etc.). These are **not committed** to the repository (they are excluded via
-`.gitignore`). They are available through the data archive below, or from the
-corresponding authors on request.
+The analysis also uses supporting files: color palettes, taxonomy tables, UMAP
+coordinates, marker and gene lists, activity-score tables, the CCF ontology and similar.
+They are **not committed** to the repository (`.gitignore` excludes them). They are
+available through the data archives below, or from the corresponding authors on request.
 
-## Requirements
+## Requirements and software versions
 
-**MATLAB** — R2020a+ with the Statistics and Machine Learning Toolbox
-(`anova1`, `multcompare`, `kruskalwallis`, `tabulate`). Two MATLAB File Exchange
-helpers must be on the path: `hex2rgb` and `spider_plot`/`spider_plot_class`;
-some plots also use a `cbrewer` palette helper.
+**MATLAB R2026a** with the **Statistics and Machine Learning Toolbox** (v26.1) is
+required for `Matlab/AS_v2/`, which was written and run in R2026a. It uses `anova1`,
+`multcompare`, `meanEffectSize`, `ranksum`, `ttest2`, `tcdf` and `corr`.
 
-**R** — R ≥ 4.0 with Bioconductor. Key packages: `Seurat`, `edgeR`, `MAST`,
-`tidyverse`, `ggplot2`, `data.table`, `arrow`. See the `library()` calls and
-`R/Source_file/` for the full list. Some `.libPaths()`, `use_condaenv()`, and
-`install`/`install_github` lines are commented out — set your own library/conda
-paths and install packages as needed.
+**R 4.3.3** with Bioconductor 3.18. Set your own R library and conda paths where the
+scripts have `.libPaths()` or `use_condaenv()` lines. Install Libra from GitHub with
+`remotes::install_github("neurorestore/Libra@7212a37")`, the version current when the
+sDEGs were computed in 2023; `install.packages("Libra")` installs an unrelated CRAN
+package with the same name.
 
-**Python** (scVI folder) — `scvi-tools`, `scanpy`, `anndata` and dependencies;
-see the scVI folder for details.
+**Python.** Separate environments were used for scVI (scvi-tools), the RF label transfer
+(scikit-learn and imbalanced-learn), UMAP (umap-learn) and the cross-modal enrichment
+(NumPy, pandas, SciPy and statsmodels; statsmodels computes only a Mantel–Haenszel
+column that is not reported).
+
+The versions below are those used for the analyses in the manuscript. They match the
+manuscript's Reporting Summary.
+
+| Software | Version | Used for |
+| --- | --- | --- |
+| R / Bioconductor | 4.3.3 / 3.18 (R 4.3.0 for analyses run in 2023 to mid-2024) | all R code |
+| Seurat / SeuratObject | 5.0.3 / 5.0.1 | normalization, PCA, clustering, JackStraw, FindMarkers; activity scores |
+| sctransform | 0.4.1 | SCTransform |
+| clusterCrit | 1.3.0 | choice of clustering resolution (`intCriteria`) |
+| scrattch.hicat | 1.0.0 (commit 7f87814; https://github.com/AllenInstitute/scrattch.hicat) | cell subsampling and helper functions |
+| scrattch.bigcat | 0.0.5 (commit 90b8e49; https://github.com/AllenInstitute/scrattch.bigcat) | principal components for UMAP, constellation plots (`plot_constellation`), marker-gene selection (`select_N_markers`) |
+| [●] | [●] | Jaccard–Louvain clustering of the glutamatergic–GABAergic similarity graph |
+| ComplexHeatmap | [●] | UpSet plots and clustered heatmaps (Fig. 3) |
+| uwot | 0.2.2 | UMAPs before and after scVI integration (ED Fig. 6a) |
+| BiocNeighbors | 1.20.2 | HNSW nearest-neighbor search |
+| edgeR | 4.0.16 | DEGs between behavioral conditions (edgeR called directly) |
+| edgeR + Libra | 3.42.[●] + 1.0.0 (https://github.com/neurorestore/Libra) | sDEGs (computed in 2023) |
+| mixOmics | 6.26.0 | sPLS-DA activity score |
+| AUCell / UCell | 1.24.0 / 2.6.2 | rank-based activity scores |
+| MATLAB + Statistics and Machine Learning Toolbox | R2026a + 26.1 | `Matlab/AS_v2/` |
+| Python + scvi-tools | 3.11 + [●] | scVI training |
+| Python + Scanpy | [●] + [●] | selection of 6,000 highly variable genes |
+| Python + scikit-learn + imbalanced-learn | 3.8.16 + [●] + 0.12.4 | RF label transfer (`run_RF.py`; 100 trees) |
+| Python + umap-learn | [●] + [●] | UMAPs of Fig. 2 and ED Figs 1–3 (`run_umap.py`) |
+| Python + SciPy | 3.12.2 + 1.13.1 | cross-modal enrichment tests |
+
+Other software used in the study but not called by this code (Cell Ranger, Vizgen
+software, Cellpose, Solo, MapMyCells, GraphPad Prism) is listed with versions in the
+Methods and the Reporting Summary.
 
 ## Data availability
 
@@ -160,10 +280,12 @@ The data were generated under the BRAIN Initiative Cell Census Network
 Neuroscience Multi-omic Data Archive (NeMO, https://nemoarchive.org/) and the
 Brain Image Library (BIL, https://www.brainimagelibrary.org/).
 
-- 10x scRNA-seq (AIBS): NeMO, bundle
+- Reference 10x scRNA-seq dataset: NeMO, bundle
   `Zeng_transcriptome_Allen_10x_cells_wholebrain_2023`
   (https://data.nemoarchive.org/publication_release/).
-- MERFISH (AIBS): BIL, DOI https://doi.org/10.35077/g.610.
+- Reference MERFISH dataset: BIL, DOI https://doi.org/10.35077/g.610.
+- Datasets reported in this study (behavior snRNA-seq, two forebrain MERFISH datasets
+  and behavior MERFISH): NeMO, https://assets.nemoarchive.org/col-5047rr4.
 
 All data will also be visualized in the public Allen Brain Cell Atlas.
 

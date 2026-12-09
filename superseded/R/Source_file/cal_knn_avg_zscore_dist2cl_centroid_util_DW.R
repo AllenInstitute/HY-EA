@@ -1,4 +1,7 @@
 # cal_knn_avg_zscore_dist2cl_centroid_util_DW.R
+# SUPERSEDED in the final revision; kept for the record only (see superseded/README.md).
+# This version found nearest neighbors with RANN::nn2. The final version uses HNSW search
+# (BiocNeighbors): R/final_revision/2_label_transfer_QC/cal_knn_avg_zscore_dist2cl_centroid_util_new.R.
 # Helper/utility function sourced by the HY-EA R analysis scripts. See README.
 # External data paths, where present, are placeholders ("path/to/...").
 

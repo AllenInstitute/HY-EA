@@ -1,9 +1,9 @@
 # HY_EA_Rev_Fig_2_S1-3_Dend.R
-# Figure 2 & Extended Data Figs. 1-3: taxonomy dendrogram (hierarchical tree).
+# Figure 2a and Extended Data Figs 1a, 2a and 3a: supertype dendrograms with bar plots; marker-gene dot plots.
 #
 # Part of the HY-EA analysis code (Allen Institute; MATLAB + R) accompanying
-# Kim et al., "Molecular, anatomical, and functional organization of neuronal
-# types in the hypothalamus and extended amygdala".
+# Kim et al., "Molecular and functional cell-type organization of the
+# hypothalamus and extended amygdala".
 # External data paths appear as placeholders ("path/to/...") - edit them to
 # your local paths. Scripts are section-based / run interactively and share a
 # workspace; see README for the recommended run order.

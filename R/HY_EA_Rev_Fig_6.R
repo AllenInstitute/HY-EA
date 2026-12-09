@@ -1,9 +1,9 @@
 # HY_EA_Rev_Fig_6.R
-# Figure 6: HEAD network - shared behavior-activated cell types.
+# Figure 6a (CCF heatmap data) and Figure 6b (MERFISH sections): shared clusters of the HEAD network.
 #
 # Part of the HY-EA analysis code (Allen Institute; MATLAB + R) accompanying
-# Kim et al., "Molecular, anatomical, and functional organization of neuronal
-# types in the hypothalamus and extended amygdala".
+# Kim et al., "Molecular and functional cell-type organization of the
+# hypothalamus and extended amygdala".
 # External data paths appear as placeholders ("path/to/...") - edit them to
 # your local paths. Scripts are section-based / run interactively and share a
 # workspace; see README for the recommended run order.

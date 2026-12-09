@@ -1,9 +1,12 @@
 % HY_EA_Rev_Fig_3_ED_Fig_14_step_2.m
+% SUPERSEDED in the final revision; kept for the record only (see superseded/README.md).
+% This version adjusted P values with fdr_bh. The final differential activity-score
+% analysis is Matlab/AS_v2, which uses its own Benjamini-Hochberg function (AS_lib.bh).
 % Figure 3 & Extended Data Fig. 14, step 2: activity-score computation, plots/exports, DE with IEG sets. Requires the step-1 workspace.
 %
 % Part of the HY-EA analysis code (Allen Institute; MATLAB + R) accompanying
-% Kim et al., "Molecular, anatomical, and functional organization of neuronal
-% types in the hypothalamus and extended amygdala".
+% Kim et al., "Molecular and functional cell-type organization of the
+% hypothalamus and extended amygdala".
 % External data paths appear as placeholders ("path/to/...") - edit them to
 % your local paths. Scripts are section-based / run interactively and share a
 % workspace; see README for the recommended run order.

@@ -520,6 +520,8 @@ plot_3d_label_multiple <- function(df,
 #' @export
 #'
 #' @examples
+# Not used by the HY-EA analyses: no script calls clean_outliers(). The kNN searches of
+# the final revision use HNSW (see R/final_revision/2_label_transfer_QC/).
 clean_outliers <- function(rd.dat, k=10, th=6)
 {
   knn.result = nn2(rd.dat, k=k)
