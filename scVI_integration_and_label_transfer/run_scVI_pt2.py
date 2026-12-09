@@ -1,3 +1,4 @@
+# NOTE: earlier scVI test (HEAD reference and query, 2,000 HVGs, no batch key); not the script that trained the paper's model. See README.md in this folder.
 import os
 
 import anndata as ad

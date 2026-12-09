@@ -45,7 +45,7 @@ find_umap <- function(select.cl, prefix, cl, anno.df=NULL, rd.dat, sampled.cells
       write.csv(rd.cl.means[select.cl,], file=rd.cl.fn)
   
       umap.cl.fn = paste0(dest.d,"/",prefix,".umap.",nc, "d.cl.means.csv")  
-      #cmd = paste("~/zizhen/bin/run_umap.py -i", rd.cl.fn, "-o", umap.cl.fn, "-n 10")
+      #cmd = paste("path/to/run_umap.py -i", rd.cl.fn, "-o", umap.cl.fn, "-n 10")
       cmd = paste("path/to/run_umap.py -i", rd.cl.fn, "-o", umap.cl.fn, "-c", nc)
       print(cmd)
       system(cmd)

@@ -1,9 +1,12 @@
 % HY_EA_Rev_Fig_3_ED_Fig_14_step_1.m
-% Figure 3 & Extended Data Fig. 14, step 1: load taxonomy/metadata, build indices, reference info, normalized data. Run first.
+% SUPERSEDED in the final revision; kept for the record only (see superseded/README.md).
+% Replaced by Matlab/final_revision/HY_EA_submission_4_pre_v2.m (the same setup for the labels of
+% the 6,000-HVG scVI run, including the counts of sex-dominant clusters for Fig. 4a).
+% Shared MATLAB workspace for HY_EA_Rev_ED_Fig_17.m and HY_EA_Rev_ED_Fig_19.m (taxonomy, metadata, behavior pairs, reference T-types, MERFISH ROI shares) and counts of male- and female-dominant clusters per class (Fig. 4a). Run first.
 %
 % Part of the HY-EA analysis code (Allen Institute; MATLAB + R) accompanying
-% Kim et al., "Molecular, anatomical, and functional organization of neuronal
-% types in the hypothalamus and extended amygdala".
+% Kim et al., "Molecular and functional organization of hypothalamus and
+% amygdala neuron types".
 % External data paths appear as placeholders ("path/to/...") - edit them to
 % your local paths. Scripts are section-based / run interactively and share a
 % workspace; see README for the recommended run order.

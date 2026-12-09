@@ -1,3 +1,4 @@
+# NOTE: earlier scVI hyperparameter search (HEAD reference, 2,000 HVGs, no batch key); not the script that trained the paper's model. See README.md in this folder.
 import anndata as ad
 import numpy as np
 import pandas as pd

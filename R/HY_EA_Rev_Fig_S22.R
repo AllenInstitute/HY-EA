@@ -1,9 +1,9 @@
 # HY_EA_Rev_Fig_S22.R
-# Extended Data Fig. 22: per-sex cell-proportion analysis.
+# Extended Data Fig. 18a-c, right panels: river plots mapping published sexually dimorphic cell types onto reference clusters.
 #
 # Part of the HY-EA analysis code (Allen Institute; MATLAB + R) accompanying
-# Kim et al., "Molecular, anatomical, and functional organization of neuronal
-# types in the hypothalamus and extended amygdala".
+# Kim et al., "Molecular and functional organization of hypothalamus and
+# amygdala neuron types".
 # External data paths appear as placeholders ("path/to/...") - edit them to
 # your local paths. Scripts are section-based / run interactively and share a
 # workspace; see README for the recommended run order.

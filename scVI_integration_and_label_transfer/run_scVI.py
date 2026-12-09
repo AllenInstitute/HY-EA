@@ -1,3 +1,4 @@
+# NOTE: earlier scVI training script (input /data/HYEA_v4/HYEA.h5ad, batch_key 'batch'); not the script that trained the paper's model. See README.md in this folder.
 import os
 
 import anndata as ad

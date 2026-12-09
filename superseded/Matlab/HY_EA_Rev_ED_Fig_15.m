@@ -1,9 +1,12 @@
 % HY_EA_Rev_ED_Fig_15.m
+% SUPERSEDED in the final revision; kept for the record only (see superseded/README.md).
+% It plots the fdr_bh-based results of HY_EA_Rev_Fig_3_ED_Fig_14_step_2.m (also superseded),
+% and its figure (maternal behavior) is not in the final manuscript.
 % Extended Data Fig. 15: activity-score dot plots (supertype and cluster).
 %
 % Part of the HY-EA analysis code (Allen Institute; MATLAB + R) accompanying
-% Kim et al., "Molecular, anatomical, and functional organization of neuronal
-% types in the hypothalamus and extended amygdala".
+% Kim et al., "Molecular and functional organization of hypothalamus and
+% amygdala neuron types".
 % External data paths appear as placeholders ("path/to/...") - edit them to
 % your local paths. Scripts are section-based / run interactively and share a
 % workspace; see README for the recommended run order.

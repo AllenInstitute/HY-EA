@@ -1,9 +1,13 @@
 # HY_EA_Rev_Fig_S7.R
+# SUPERSEDED in the final revision; kept for the record only (see superseded/README.md).
+# This version computed the mapping-quality z-scores with RANN::nn2 and correlation distance
+# on all datasets pooled. The final z-scores are computed per query dataset with HNSW search in
+# R/final_revision/2_label_transfer_QC/Step_4_RF_label_transfer_v3.R.
 # Extended Data Fig. 7: scVI integration diagnostics.
 #
 # Part of the HY-EA analysis code (Allen Institute; MATLAB + R) accompanying
-# Kim et al., "Molecular, anatomical, and functional organization of neuronal
-# types in the hypothalamus and extended amygdala".
+# Kim et al., "Molecular and functional organization of hypothalamus and
+# amygdala neuron types".
 # External data paths appear as placeholders ("path/to/...") - edit them to
 # your local paths. Scripts are section-based / run interactively and share a
 # workspace; see README for the recommended run order.

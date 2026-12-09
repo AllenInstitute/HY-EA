@@ -1,9 +1,9 @@
 # HY_EA_Rev_Fig_S8.R
-# Extended Data Fig. 8: reference vs. RF-transferred label comparison.
+# Supplementary Fig. 2: subclass composition of CCF structures and comparison with external datasets.
 #
 # Part of the HY-EA analysis code (Allen Institute; MATLAB + R) accompanying
-# Kim et al., "Molecular, anatomical, and functional organization of neuronal
-# types in the hypothalamus and extended amygdala".
+# Kim et al., "Molecular and functional organization of hypothalamus and
+# amygdala neuron types".
 # External data paths appear as placeholders ("path/to/...") - edit them to
 # your local paths. Scripts are section-based / run interactively and share a
 # workspace; see README for the recommended run order.

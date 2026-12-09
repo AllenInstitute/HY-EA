@@ -2,11 +2,12 @@ cff-version: 1.2.0
 message: "If you use this software, please cite both the software and the associated paper."
 title: "HY-EA analysis code"
 abstract: >-
-  MATLAB and R analysis scripts used for data analysis and figure generation in
-  the manuscript "Molecular, anatomical, and functional organization of neuronal
-  types in the hypothalamus and extended amygdala" (single-cell/single-nucleus
-  and MERFISH analysis across the Allen Brain Cell Whole Mouse Brain taxonomy,
-  comparing cell-type activity and gene expression across innate behaviors).
+  R, MATLAB and Python code used for data analysis and figure generation in
+  the manuscript "Molecular and functional organization of hypothalamus and
+  amygdala neuron types" (integration of single-cell/single-nucleus
+  RNA-seq and MERFISH datasets with the Allen Brain Cell Whole Mouse Brain
+  taxonomy, and analysis of cell-type activity and gene expression across
+  innate behaviors).
 type: software
 authors:
   - given-names: Dong-Wook
@@ -14,13 +15,16 @@ authors:
     email: dongwook.kim@alleninstitute.org
     affiliation: "Allen Institute for Brain Science"
     orcid: "https://orcid.org/0000-0002-5497-5853"
-license: "BSD-2-Clause"   # Allen Institute Software License (2-clause BSD + non-commercial clause); see LICENSE
+# LICENSE is the Allen Institute Software License (2-clause BSD plus a clause that
+# prohibits redistribution for commercial purposes). It has no SPDX identifier, so it
+# is given by URL rather than with the "license" key.
+license-url: "https://github.com/AllenInstitute/HY-EA/blob/main/LICENSE"
 repository-code: "https://github.com/AllenInstitute/HY-EA"
-# Preferred citation = the paper. To be finalized on publication (currently under
-# review at Nature). Uncomment and add the DOI once available.
+# Preferred citation = the paper. To be finalized on publication (Nature).
+# Uncomment and fill in the year and DOI once available.
 # preferred-citation:
 #   type: article
-#   title: "Molecular, anatomical, and functional organization of neuronal types in the hypothalamus and extended amygdala"
+#   title: "Molecular and functional organization of hypothalamus and amygdala neuron types"
 #   authors:
 #     - given-names: Dong-Wook
 #       family-names: Kim
@@ -30,5 +34,5 @@ repository-code: "https://github.com/AllenInstitute/HY-EA"
 #     - given-names: Hongkui
 #       family-names: Zeng
 #   journal: "Nature"
-#   year: 2026
+#   year: TODO
 #   doi: "TODO"

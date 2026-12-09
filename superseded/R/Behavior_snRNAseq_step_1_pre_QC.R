@@ -1,9 +1,12 @@
 # Behavior_snRNAseq_step_1_pre_QC.R
+# SUPERSEDED in the final revision; kept for the record only (see superseded/README.md).
+# This July version prepared four 10x Multiome datasets. The final revision adds three datasets
+# dated September 2026: R/final_revision/1_data_prep/Step_1_HY_EA_Beh_snRNA-seq_QC_1st_v2.R.
 # Behavior + snRNA-seq pipeline, step 1: pre-QC preparation of the Seurat object.
 #
 # Part of the HY-EA analysis code (Allen Institute; MATLAB + R) accompanying
-# Kim et al., "Molecular, anatomical, and functional organization of neuronal
-# types in the hypothalamus and extended amygdala".
+# Kim et al., "Molecular and functional organization of hypothalamus and
+# amygdala neuron types".
 # External data paths appear as placeholders ("path/to/...") - edit them to
 # your local paths. Scripts are section-based / run interactively and share a
 # workspace; see README for the recommended run order.
