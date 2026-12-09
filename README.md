@@ -2,34 +2,62 @@
 
 Custom analysis code for the manuscript:
 
-> **Molecular and functional cell-type organization of the hypothalamus and extended amygdala**
+> **Molecular and functional organization of hypothalamus and amygdala neuron types**
 >
-> Dong-Wook Kim, Zizhen Yao, Tomomi Karigo, Cindy T. J. van Velthoven, Michael Kunst,
-> Changkyu Lee, Ning Wang, Delissa McMillen, Mengyu Liu, Kathy Y.M. Cheung,
-> Stefanos Stagkourakis, Jineun Kim, Lindsey Salay, Lexi Zichen Zhou, Aliya Abdelhak,
-> Darren Bertagnolli, Tamara Casper, Trangthanh Cardenas, Rushil Chakrabarty,
-> Lindsey Ching, Michael Clark, Scott Daniel, Rebecca Ferrer, Jessica Gloe, Jeff Goldy,
-> Junitta Guzman, Windy Ho, Katelyn James, Atlas Jordan, Madhav Kannan, Naomi Martin,
-> Rachel McCue, Emma Meyerdierks, Josh Nagra, Beagan Nguy, Una Noski, Paul Olsen,
-> Elliot Phillips, Jacob Quon, Dana Rocha, Augustin Ruiz, Eric Thorland, Michael Tieu,
-> Amy Torkelson, Alex Tran, Anish Bhaswanth Chakka, Lauren Kruse, Jeanelle Ariza Torres,
-> Nick Dee, Jack Waters, Lydia Ng, Kimberly A. Smith, Bosiljka Tasic,
-> David J. Anderson\*, and Hongkui Zeng\*
+> Dong-Wook Kim¹, Zizhen Yao¹, Tomomi Karigo²,³, Cindy T. J. van Velthoven¹, Michael Kunst¹,
+> Changkyu Lee¹, Ning Wang¹, Delissa McMillen¹, Mengyu Liu², Kathy Y.M. Cheung²,
+> Stefanos Stagkourakis², Jineun Kim², Lindsey Salay², Lexi Zichen Zhou², Aliya Abdelhak¹,
+> Darren Bertagnolli¹, Tamara Casper¹, Trangthanh Cardenas¹, Rushil Chakrabarty¹,
+> Lindsey Ching¹, Michael Clark¹, Scott Daniel¹, Rebecca Ferrer¹, Jessica Gloe¹, Jeff Goldy¹,
+> Junitta Guzman¹, Windy Ho¹, Katelyn James¹, Atlas Jordan¹, Madhav Kannan¹, Naomi Martin¹,
+> Rachel McCue¹, Emma Meyerdierks¹, Josh Nagra¹, Beagan Nguy¹, Una Noski¹, Paul Olsen¹,
+> Elliot Phillips¹, Jacob Quon¹, Dana Rocha¹, Augustin Ruiz¹, Eric Thorland¹, Michael Tieu¹,
+> Amy Torkelson¹, Alex Tran¹, Anish Bhaswanth Chakka¹, Lauren Kruse¹, Jeanelle Ariza Torres¹,
+> Nick Dee¹, Jack Waters¹, Lydia Ng¹, Kimberly A. Smith¹, Bosiljka Tasic¹,
+> David J. Anderson²\*, and Hongkui Zeng¹,⁴\*
+>
+> ¹ Allen Institute, Brain Science, Seattle, WA, USA<br>
+> ² Howard Hughes Medical Institute, TianQiao and Chrissy Chen Institute for Neuroscience,
+> Division of Biology and Biological Engineering, California Institute of Technology,
+> Pasadena, CA, USA<br>
+> ³ Kennedy Krieger Institute, The Solomon H. Snyder Department of Neuroscience, Johns Hopkins
+> School of Medicine, Baltimore, MD, USA<br>
+> ⁴ Department of Biochemistry, University of Washington School of Medicine, Seattle, WA, USA<br>
+> \* Corresponding authors (see [Contact](#contact))
 >
 > _Nature_ (in revision, 2026). The DOI will be added on publication.
 
-**HY-EA** = the **hy**pothalamus and **e**xtended **a**mygdala. The study integrates the
-Allen Brain Cell Whole Mouse Brain (ABC-WMB) transcriptomic and spatial reference atlas
-(AIT21 taxonomy) with 27 published single-cell/nucleus RNA-seq datasets and a new
-snRNA-seq dataset from mice performing seven innate behaviors. It presents a
-transcriptomic atlas of HY-EA neuronal cell types (6 classes, 73 subclasses,
-299 supertypes and 1,404 clusters), maps their spatial organization with MERFISH, and
-annotates cell types by behavioral activation (immediate early gene (IEG) activity
-scores), sex bias and the HEAD (Hypothalamic–Extended Amygdala Distributed) network.
+**HY-EA** = the **hy**pothalamus and **e**xtended **a**mygdala. The HY-EA atlas is built on the
+AIT21 taxonomy of the Allen Brain Cell Whole Mouse Brain (ABC-WMB) atlas and covers its
+classes 11–16. HEAD = the Hypothalamic-Extended Amygdala Distributed network.
 
 This repository holds the **R**, **MATLAB** and **Python** code used for data analysis
 and figure generation. Figure numbers below (Fig., Extended Data (ED) Fig. and
 Supplementary (Suppl.) Fig.) follow the final manuscript.
+
+## Abstract
+
+The hypothalamus (HY) and extended amygdala (EA) form interconnected circuits that control
+innate behaviors and physiological homeostasis. These circuits are complex, yet a
+comprehensive characterization of their cellular composition is lacking despite
+transcriptomic profiling of multiple individual HY-EA areas. Here, we integrate our
+transcriptomic and spatial reference cell atlas with 27 published external single
+cell/nucleus RNA-sequencing (sc/snRNA-seq) datasets and a new snRNA-seq dataset we
+generated from mice performing seven innate behaviors. By doing so, we present a
+comprehensive transcriptomic atlas of HY-EA neuronal cell types with 6 classes, 73
+subclasses, 299 supertypes and 1,404 clusters, map their spatial organization, and
+identify many cell types associated with mating, aggression, predator-defense or feeding
+behaviors based on systematic immediate early gene (IEG) expression analyses. Our
+functional annotations further reveal sex-dominant cell types located in specific HY-EA
+areas and preferentially activated in sexually dimorphic behaviors, a surprisingly high
+degree of transcriptomic similarity between anatomically neighboring glutamatergic and
+GABAergic types in HY-EA, and shared neuronal types present in anatomically distant but
+topographically interconnected HY-EA areas that are active during social or defensive
+behaviors, suggesting possible common developmental origins and/or coordinated functional
+relationships between transcriptomically related neuron types. Overall, our study
+establishes a comprehensive and integrated framework to reveal the molecular, anatomical
+and functional organization of cell types in the HY-EA circuits, which will facilitate
+deep investigations of their diverse behavioral and physiological roles.
 
 ## Code for the final revision
 
@@ -259,35 +287,87 @@ manuscript's Reporting Summary.
 | uwot | 0.2.2 | UMAPs before and after scVI integration (ED Fig. 6a) |
 | BiocNeighbors | 1.20.2 | HNSW nearest-neighbor search |
 | edgeR | 4.0.16 | DEGs between behavioral conditions (edgeR called directly) |
-| edgeR + Libra | 3.42.[●] + 1.0.0 (https://github.com/neurorestore/Libra) | sDEGs (computed in 2023) |
+| edgeR + Libra | 3.42 + 1.0.0 (https://github.com/neurorestore/Libra) | sDEGs (computed in 2023) |
 | mixOmics | 6.26.0 | sPLS-DA activity score |
 | AUCell / UCell | 1.24.0 / 2.6.2 | rank-based activity scores |
 | MATLAB + Statistics and Machine Learning Toolbox | R2026a + 26.1 | `Matlab/AS_v2/` |
-| Python + scvi-tools | 3.11 + [●] | scVI training |
-| Python + Scanpy | [●] + [●] | selection of 6,000 highly variable genes |
-| Python + scikit-learn + imbalanced-learn | 3.8.16 + [●] + 0.12.4 | RF label transfer (`run_RF.py`; 100 trees) |
-| Python + umap-learn | [●] + [●] | UMAPs of Fig. 2 and ED Figs 1–3 (`run_umap.py`) |
+| Python + scvi-tools | 3.11 + 1.0.4 | scVI training |
+| Python + Scanpy | [●] + 1.9.6 | selection of 6,000 highly variable genes |
+| Python + scikit-learn + imbalanced-learn | 3.8.16 + 1.3.2 + 0.12.4 | RF label transfer (`run_RF.py`; 100 trees) |
+| Python + umap-learn | [●] + 0.5.6 | UMAPs of Fig. 2 and ED Figs 1–3 (`run_umap.py`) |
 | Python + SciPy | 3.12.2 + 1.13.1 | cross-modal enrichment tests |
 
-Other software used in the study but not called by this code (Cell Ranger, Vizgen
-software, Cellpose, Solo, MapMyCells, GraphPad Prism) is listed with versions in the
-Methods and the Reporting Summary.
+Other software used in the study but not called by this code is listed with versions in
+the Methods and the Reporting Summary: Cell Ranger; a modified DoubletFinder in
+scrattch.hicat 1.0.9 (dev_zy branch), which made the doublet scores of the sample tables
+that Step_1 reads; Vizgen software; Cellpose; Solo; MapMyCells; and GraphPad Prism.
 
 ## Data availability
 
-The data were generated under the BRAIN Initiative Cell Census Network
-(BICCN, www.biccn.org, RRID:SCR_015820) and are accessible through the
-Neuroscience Multi-omic Data Archive (NeMO, https://nemoarchive.org/) and the
-Brain Image Library (BIL, https://www.brainimagelibrary.org/).
+As given in the Data Availability statement of the manuscript:
 
-- Reference 10x scRNA-seq dataset: NeMO, bundle
-  `Zeng_transcriptome_Allen_10x_cells_wholebrain_2023`
-  (https://data.nemoarchive.org/publication_release/).
-- Reference MERFISH dataset: BIL, DOI https://doi.org/10.35077/g.610.
-- Datasets reported in this study (behavior snRNA-seq, two forebrain MERFISH datasets
-  and behavior MERFISH): NeMO, https://assets.nemoarchive.org/col-5047rr4.
+- **Reference atlas.** The HY-EA reference atlas is classes 11–16 (cell-set accessions
+  `CS20230722_CLAS_11` to `CS20230722_CLAS_16`; Supplementary Table 2) of the ABC-WMB
+  taxonomy (CCN202307220).
+- **ABC-WMB 10x scRNA-seq.** FASTQ files: NeMO (https://assets.nemoarchive.org/dat-qg7n1b0),
+  GEO (GSE246717) and BioProject (PRJNA1030397). Processed data: Allen Brain Cell Atlas
+  (ABC Atlas; RRID:SCR_024440; https://brain-map.org/bkp/explore/abc-atlas), data products
+  WMB-10Xv2, WMB-10Xv3, WMB-10X and WMB-taxonomy, with access instructions at
+  https://github.com/AllenInstitute/abc_atlas_access.
+- **ABC-WMB reference MERFISH.** Brain Image Library (BIL), dataset ace-den-fix, specimen
+  638850, in collection https://doi.org/10.35077/g.610. Processed cell metadata and Common
+  Coordinate Framework (CCF) coordinates: ABC Atlas data products MERFISH-C57BL6J-638850
+  and MERFISH-C57BL6J-638850-CCF. Imputed gene expression: MERFISH-C57BL6J-638850-imputed
+  (https://github.com/AllenInstitute/abc_atlas_access/tree/main/descriptions).
+- **Behavior snRNA-seq (this study; 10x Multiome, 154 libraries from 40 mice).** Raw reads
+  (FASTQ files of the RNA libraries) and processed gene-by-nucleus count matrices with
+  nucleus metadata: NeMO collection nemo:col-5047rr4
+  (https://assets.nemoarchive.org/col-5047rr4). Metadata of the 504,468
+  quality-control-passed neurons are also in Supplementary Table 6.
+- **Forebrain and behavior MERFISH (this study).** Processed data (cell-by-gene matrices,
+  cell coordinates and cell-type labels): NeMO collection nemo:col-5047rr4. The 500-gene
+  MERFISH panel is in Supplementary Table 11.
+- **Published datasets.** The 27 published single-cell or single-nucleus RNA-seq datasets
+  are listed with their references in Supplementary Table 5.
+- **Genome and anatomy references.** Reads were aligned to the mouse reference
+  transcriptome GENCODE M21 (GRCm38.p6; https://www.gencodegenes.org/mouse/release_M21.html;
+  NCBI assembly GCA_000001635.8). Brain regions, dissection regions of interest and MERFISH
+  section positions follow the Allen Mouse Brain Common Coordinate Framework version 3
+  (CCFv3; RRID:SCR_020999; https://atlas.brain-map.org/; HY-EA regional ontology in
+  Supplementary Table 1).
 
-All data will also be visualized in the public Allen Brain Cell Atlas.
+Cell-type annotations with cell-set accession IDs (Supplementary Table 2), marker genes
+(Supplementary Table 3), CCF registration results (Supplementary Table 4), external-dataset
+information (Supplementary Table 5) and the results of the differential activity and
+expression analyses (Supplementary Tables 7–10 and 12) are provided with the paper, as are
+the source data. No data are restricted or available only on request.
+
+## Author contributions
+
+From the manuscript; initials refer to the author list above.
+
+- **Conceptualization:** H.Z., D.J.A.
+- **Data analysis lead and coordination:** D.-W.K.
+- **Data generation (behavior Multiome):** D.-W.K., T.K., M.L., K.Y.M.C., S.S., J.K., L.S., L.Z.Z., A.A., D.B., T. Casper, T. Cardenas, M.C., R.F., J. Gloe, J. Guzman, W.H., K.J., A.J., M. Kannan, R.M., E.M., U.N., E.P., E.T., M.T., A. Torkelson, A. Tran, N.D., K.A.S., D.J.A., H.Z.
+- **Data processing and analysis (sc/snRNA-seq):** D.-W.K., Z.Y., C.T.J.vV., C.L., N.W., R.C., J. Goldy, B.N., D.R., A.B.C., K.A.S., B.T., D.J.A., H.Z.
+- **Data generation, processing and analysis (MERFISH):** D.-W.K., Z.Y., T.K., M. Kunst, D.M., L.C., S.D., N.M., J.N., P.O., J.Q., A.R., J.A.T., J.W., L.N., D.J.A., H.Z.
+- **Project management:** L.K., K.A.S.
+- **Management and supervision:** Z.Y., M. Kunst, D.M., A.B.C., J.A.T., N.D., J.W., L.N., K.A.S., B.T., D.J.A., H.Z.
+- **Manuscript writing and figure generation:** D.-W.K., Z.Y., C.T.J.vV., D.J.A., H.Z.
+- **Manuscript review and editing:** D.-W.K., Z.Y., T.K., C.T.J.vV., M. Kunst, L.N., B.T., D.J.A., H.Z.
+
+## Funding and acknowledgements
+
+This study was supported by the Allen Institute and by National Institutes of Health (NIH)
+grants U19MH114830 to H.Z. and D.J.A., U01MH130962 to H.Z., and R01MH070053, R01MH123612
+and R01NS123916 to D.J.A. D.J.A. is an Investigator of the Howard Hughes Medical
+Institute. The content is solely the responsibility of the authors and does not
+necessarily represent the official views of NIH and its subsidiary institutes.
+
+We are grateful to the Transgenic Colony Management, Lab Animal Services, Molecular
+Biology and Histology teams at the Allen Institute for technical support. The authors
+thank the Allen Institute founders, P. G. Allen and J. Allen, for their vision,
+encouragement, and support.
 
 ## Citation
 

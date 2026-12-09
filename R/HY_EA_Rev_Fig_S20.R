@@ -2,8 +2,8 @@
 # Supplementary Fig. 6: supertypes with Fos activation detected only in behavior MERFISH.
 #
 # Part of the HY-EA analysis code (Allen Institute; MATLAB + R) accompanying
-# Kim et al., "Molecular and functional cell-type organization of the
-# hypothalamus and extended amygdala".
+# Kim et al., "Molecular and functional organization of hypothalamus and
+# amygdala neuron types".
 # External data paths appear as placeholders ("path/to/...") - edit them to
 # your local paths. Scripts are section-based / run interactively and share a
 # workspace; see README for the recommended run order.

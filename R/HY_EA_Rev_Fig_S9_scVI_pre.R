@@ -2,8 +2,8 @@
 # Writes per-dataset inputs for scVI integration (no figure panel). The 6,000-gene input of the final scVI model is built in R/final_revision/1_data_prep/.
 #
 # Part of the HY-EA analysis code (Allen Institute; MATLAB + R) accompanying
-# Kim et al., "Molecular and functional cell-type organization of the
-# hypothalamus and extended amygdala".
+# Kim et al., "Molecular and functional organization of hypothalamus and
+# amygdala neuron types".
 # External data paths appear as placeholders ("path/to/...") - edit them to
 # your local paths. Scripts are section-based / run interactively and share a
 # workspace; see README for the recommended run order.

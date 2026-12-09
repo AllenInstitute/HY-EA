@@ -3,8 +3,8 @@ message: "If you use this software, please cite both the software and the associ
 title: "HY-EA analysis code"
 abstract: >-
   R, MATLAB and Python code used for data analysis and figure generation in
-  the manuscript "Molecular and functional cell-type organization of the
-  hypothalamus and extended amygdala" (integration of single-cell/single-nucleus
+  the manuscript "Molecular and functional organization of hypothalamus and
+  amygdala neuron types" (integration of single-cell/single-nucleus
   RNA-seq and MERFISH datasets with the Allen Brain Cell Whole Mouse Brain
   taxonomy, and analysis of cell-type activity and gene expression across
   innate behaviors).
@@ -24,7 +24,7 @@ repository-code: "https://github.com/AllenInstitute/HY-EA"
 # Uncomment and fill in the year and DOI once available.
 # preferred-citation:
 #   type: article
-#   title: "Molecular and functional cell-type organization of the hypothalamus and extended amygdala"
+#   title: "Molecular and functional organization of hypothalamus and amygdala neuron types"
 #   authors:
 #     - given-names: Dong-Wook
 #       family-names: Kim
