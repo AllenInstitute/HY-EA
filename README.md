@@ -212,7 +212,6 @@ its figures in the final numbering.
 | ED Figs 7–8 (confusion matrices) | `R/HY_EA_Rev_Fig_S9_scVI_post.R` |
 | ED Fig. 9c–d (cells and neurons retained by QC) | `R/final_revision/1_data_prep/Step_1_HY_EA_Beh_snRNA-seq_QC_1st_v2.R`, `Step_2_HY_EA_Beh_snRNA-seq_QC_2nd_v2.R` |
 | ED Fig. 11 | `Matlab/final_revision/HY_EA_Rev_Fig_S14_v1.m`; robustness functions in `Matlab/AS_v2/` |
-| ED Fig. 13a | scores: [●] (candidate: `R/final_revision/4_activity_score/Step_6_AS_benchmarking_v3.R` with its non-neuronal input lines); tests: `Matlab/AS_v2/`, run by `Matlab/final_revision/run_AS_activity_NN.m` |
 | ED Fig. 13b–e | `R/HY_EA_Rev_Fig_S16_MERFISH.R` |
 | ED Fig. 14 | `R/final_revision/3_DEG/Step_5_DEG_v2.R`; `Matlab/final_revision/HY_EA_Rev_Fig_S17_v3.m` |
 | ED Fig. 15b–c | `R/HY_EA_Rev_Fig_S18.R` |
@@ -282,8 +281,8 @@ manuscript's Reporting Summary.
 | clusterCrit | 1.3.0 | choice of clustering resolution (`intCriteria`) |
 | scrattch.hicat | 1.0.0 (commit 7f87814; https://github.com/AllenInstitute/scrattch.hicat) | cell subsampling and helper functions |
 | scrattch.bigcat | 0.0.5 (commit 90b8e49; https://github.com/AllenInstitute/scrattch.bigcat) | principal components for UMAP, constellation plots (`plot_constellation`), marker-gene selection (`select_N_markers`) |
-| [●] | [●] | Jaccard–Louvain clustering of the glutamatergic–GABAergic similarity graph |
-| ComplexHeatmap | [●] | UpSet plots and clustered heatmaps (Fig. 3) |
+| Jaccard–Louvain clustering of the glutamatergic–GABAergic similarity graph |
+| ComplexHeatmap | UpSet plots and clustered heatmaps (Fig. 3) |
 | uwot | 0.2.2 | UMAPs before and after scVI integration (ED Fig. 6a) |
 | BiocNeighbors | 1.20.2 | HNSW nearest-neighbor search |
 | edgeR | 4.0.16 | DEGs between behavioral conditions (edgeR called directly) |
@@ -292,9 +291,9 @@ manuscript's Reporting Summary.
 | AUCell / UCell | 1.24.0 / 2.6.2 | rank-based activity scores |
 | MATLAB + Statistics and Machine Learning Toolbox | R2026a + 26.1 | `Matlab/AS_v2/` |
 | Python + scvi-tools | 3.11 + 1.0.4 | scVI training |
-| Python + Scanpy | [●] + 1.9.6 | selection of 6,000 highly variable genes |
+| Python + Scanpy | 3.11 + 1.9.6 | selection of 6,000 highly variable genes |
 | Python + scikit-learn + imbalanced-learn | 3.8.16 + 1.3.2 + 0.12.4 | RF label transfer (`run_RF.py`; 100 trees) |
-| Python + umap-learn | [●] + 0.5.6 | UMAPs of Fig. 2 and ED Figs 1–3 (`run_umap.py`) |
+| Python + umap-learn | 3.11 + 0.5.6 | UMAPs of Fig. 2 and ED Figs 1–3 (`run_umap.py`) |
 | Python + SciPy | 3.12.2 + 1.13.1 | cross-modal enrichment tests |
 
 Other software used in the study but not called by this code is listed with versions in
