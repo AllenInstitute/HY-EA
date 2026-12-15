@@ -1,4 +1,7 @@
 # HY_EA_Rev_Fig_S22.R
+# SUPERSEDED in the final revision; kept for the record only (see superseded/README.md).
+# This version read the labels from pred_df.csv of an earlier scVI run (HYEA_v4). The final
+# river plots use the Step_4 RF labels: R/HY_EA_Rev_Fig_S22_v2.R.
 # Extended Data Fig. 18a-c, right panels: river plots mapping published sexually dimorphic cell types onto reference clusters.
 #
 # Part of the HY-EA analysis code (Allen Institute; MATLAB + R) accompanying

@@ -1,0 +1,100 @@
+folder	name	version	installer	conda_owner	status	conda_same_name	record_files	sampled	exist	hashed	hash_match
+Brotli-1.0.9.dist-info	Brotli	1.0.9	pip		stale: files gone		2	2	0	0	0
+CacheControl-0.12.11.dist-info	CacheControl	0.12.11	pip		pip-live		14	14	14	14	14
+Flask-2.3.2.dist-info	Flask	2.3.2	pip		pip-live		24	24	24	24	24
+Flask_Compress-1.13.dist-info	Flask-Compress	1.13	pip		pip-live		3	3	3	3	3
+Jinja2-3.1.2.dist-info	Jinja2	3.1.2	pip		pip-live		26	26	26	26	26
+MarkupSafe-2.1.2.dist-info	MarkupSafe	2.1.2	pip		pip-live		6	6	6	6	6
+Pillow-9.5.0.dist-info	Pillow	9.5.0	pip		pip-live		118	40	40	40	40
+Werkzeug-2.3.3.dist-info	Werkzeug	2.3.3	pip		pip-live		68	40	40	40	40
+anndata-0.9.1.dist-info	anndata	0.9.1	pip		pip-partial	anndata 0.9.2	37	37	37	37	33
+anndata-0.9.2.dist-info	anndata	0.9.2	conda	anndata	conda	anndata 0.9.2	0	0	0	0	0
+asciitree-0.3.3.dist-info	asciitree	0.3.3	pip		pip-live		4	4	4	4	4
+blinker-1.6.2.dist-info	blinker	1.6.2	pip		pip-live		5	5	5	5	5
+cached_property-1.5.2.dist-info	cached-property	1.5.2	conda	cached_property	conda	cached-property 1.5.2;cached_property 1.5.2	0	0	0	0	0
+certifi-2022.12.7.dist-info	certifi	2022.12.7	pip		stale: files replaced	certifi 2024.8.30	5	5	5	5	2
+certifi-2024.8.30.dist-info	certifi	2024.8.30	conda	certifi	conda	certifi 2024.8.30	0	0	0	0	0
+charset_normalizer-3.1.0.dist-info	charset-normalizer	3.1.0	pip		pip-partial		16	16	4	4	4
+cirrocumulus-1.1.52.post1.dist-info	cirrocumulus	1.1.52.post1	pip		pip-live		61	40	40	39	39
+click-8.1.3.dist-info	click	8.1.3	pip		pip-live		17	17	17	17	17
+cmake-3.26.3.dist-info	cmake	3.26.3	pip		pip-live		3265	40	40	40	40
+contourpy-1.0.7.dist-info	contourpy	1.0.7	pip		pip-live		13	13	13	13	13
+cycler-0.11.0.dist-info	cycler	0.11.0	pip		pip-live		1	1	1	1	1
+dnspython-2.3.0.dist-info	dnspython	2.3.0	pip		pip-live		134	40	40	40	40
+entrypoints-0.4.dist-info	entrypoints	0.4	pip		pip-live		1	1	1	1	1
+fasteners-0.18.dist-info	fasteners	0.18	pip		pip-live		10	10	10	10	10
+filelock-3.12.0.dist-info	filelock	3.12.0	pip		pip-live		9	9	9	9	9
+fonttools-4.39.3.dist-info	fonttools	4.39.3	pip		pip-live		297	40	40	40	40
+fsspec-2023.4.0.dist-info	fsspec	2023.4.0	pip		pip-live		42	40	40	40	40
+gunicorn-20.1.0.dist-info	gunicorn	20.1.0	pip		pip-live		35	35	35	35	35
+h5py-3.11.0.dist-info	h5py	3.11.0	conda	h5py	conda	h5py 3.11.0	0	0	0	0	0
+h5py-3.8.0.dist-info	h5py	3.8.0	pip		stale: files replaced	h5py 3.11.0	87	40	40	40	12
+idna-3.4.dist-info	idna	3.4	pip		stale: files gone		9	9	0	0	0
+imbalanced_learn-0.12.4.dist-info	imbalanced-learn	0.12.4	conda	imbalanced-learn	conda	imbalanced-learn 0.12.4	0	0	0	0	0
+importlib_metadata-6.6.0.dist-info	importlib-metadata	6.6.0	pip		pip-live		10	10	10	10	10
+importlib_resources-5.12.0.dist-info	importlib-resources	5.12.0	pip		pip-live		43	40	40	40	40
+itsdangerous-2.1.2.dist-info	itsdangerous	2.1.2	pip		pip-live		9	9	9	9	9
+joblib-1.2.0.dist-info	joblib	1.2.0	pip		pip-partial	joblib 1.4.2	144	40	40	40	25
+joblib-1.4.2.dist-info	joblib	1.4.2	conda	joblib	conda	joblib 1.4.2	0	0	0	0	0
+kiwisolver-1.4.4.dist-info	kiwisolver	1.4.4	pip		pip-live		4	4	4	4	4
+lit-16.0.2.dist-info	lit	16.0.2	pip		pip-live		30	30	30	30	30
+llvmlite-0.40.0.dist-info	llvmlite	0.40.0	pip		pip-live		37	37	37	36	36
+matplotlib-3.7.1.dist-info	matplotlib	3.7.1	pip		pip-live		515	40	40	40	40
+mpmath-1.3.0.dist-info	mpmath	1.3.0	pip		pip-live		87	40	40	40	40
+msgpack-1.0.5.dist-info	msgpack	1.0.5	pip		pip-live		5	5	5	5	5
+natsort-8.3.1.dist-info	natsort	8.3.1	pip		pip-partial	natsort 8.4.0	13	13	13	13	8
+natsort-8.4.0.dist-info	natsort	8.4.0	conda	natsort	conda	natsort 8.4.0	0	0	0	0	0
+networkx-3.1.dist-info	networkx	3.1	pip		pip-live		633	40	40	40	40
+numba-0.57.0.dist-info	numba	0.57.0	pip		pip-live		762	40	40	40	40
+numcodecs-0.11.0.dist-info	numcodecs	0.11.0	pip		pip-live		60	40	40	39	39
+numpy-1.24.3.dist-info	numpy	1.24.3	pip		pip-live	numpy 1.24.4	873	40	40	40	37
+numpy-1.24.4.dist-info	numpy	1.24.4	conda	numpy	conda	numpy 1.24.4	0	0	0	0	0
+nvidia_cublas_cu11-11.10.3.66.dist-info	nvidia-cublas-cu11	11.10.3.66	pip		pip-live		9	9	9	7	7
+nvidia_cuda_cupti_cu11-11.7.101.dist-info	nvidia-cuda-cupti-cu11	11.7.101	pip		pip-live		35	35	35	33	33
+nvidia_cuda_nvrtc_cu11-11.7.99.dist-info	nvidia-cuda-nvrtc-cu11	11.7.99	pip		pip-live		7	7	7	5	5
+nvidia_cuda_runtime_cu11-11.7.99.dist-info	nvidia-cuda-runtime-cu11	11.7.99	pip		pip-live		97	40	40	40	40
+nvidia_cudnn_cu11-8.5.0.96.dist-info	nvidia-cudnn-cu11	8.5.0.96	pip		pip-live		29	29	29	23	23
+nvidia_cufft_cu11-10.9.0.58.dist-info	nvidia-cufft-cu11	10.9.0.58	pip		pip-live		10	10	10	9	9
+nvidia_curand_cu11-10.2.10.91.dist-info	nvidia-curand-cu11	10.2.10.91	pip		pip-live		18	18	18	17	17
+nvidia_cusolver_cu11-11.4.0.1.dist-info	nvidia-cusolver-cu11	11.4.0.1	pip		pip-live		12	12	12	10	10
+nvidia_cusparse_cu11-11.7.4.91.dist-info	nvidia-cusparse-cu11	11.7.4.91	pip		pip-live		3	3	3	2	2
+nvidia_nccl_cu11-2.14.3.dist-info	nvidia-nccl-cu11	2.14.3	pip		pip-live		3	3	3	2	2
+nvidia_nvtx_cu11-11.7.91.dist-info	nvidia-nvtx-cu11	11.7.91	pip		pip-live		22	22	22	22	22
+packaging-23.1.dist-info	packaging	23.1	pip		stale: files replaced	packaging 24.2	15	15	15	15	2
+packaging-24.2.dist-info	packaging	24.2	conda	packaging	conda	packaging 24.2	0	0	0	0	0
+pandas-1.5.3-py3.8.egg-info	pandas	1.5.3		pandas	conda	pandas 1.5.3	0	0	0	0	0
+pandas-2.0.1.dist-info	pandas	2.0.1	pip		stale: files replaced	pandas 1.5.3	1548	40	39	39	10
+patsy-0.5.3.dist-info	patsy	0.5.3	pip		pip-live		30	30	30	30	30
+pip-23.3.1-py3.12.egg-info	pip	23.3.1		pip	conda	pip 23.3.1	0	0	0	0	0
+pymongo-4.3.3.dist-info	pymongo	4.3.3	pip		pip-live		86	40	40	40	40
+pynndescent-0.5.10.dist-info	pynndescent	0.5.10	pip		pip-live		10	10	10	10	10
+pyparsing-3.0.9.dist-info	pyparsing	3.0.9	pip		pip-live		12	12	12	12	12
+python_dateutil-2.8.2.dist-info	python-dateutil	2.8.2	pip		pip-partial	python-dateutil 2.9.0	19	19	19	19	12
+python_dateutil-2.9.0.dist-info	python-dateutil	2.9.0	conda	python-dateutil	conda	python-dateutil 2.9.0	0	0	0	0	0
+pytz-2023.3.dist-info	pytz	2023.3	pip		pip-partial	pytz 2024.2	608	40	40	40	33
+pytz-2024.2.dist-info	pytz	2024.2	conda	pytz	conda	pytz 2024.2	0	0	0	0	0
+requests-2.30.0.dist-info	requests	2.30.0	pip		stale: files gone		18	18	0	0	0
+scanpy-1.9.3.dist-info	scanpy	1.9.3	pip		pip-live		107	40	40	40	40
+scikit_learn-1.2.2.dist-info	scikit-learn	1.2.2	pip		stale: files replaced	scikit-learn 1.3.2	739	40	40	40	12
+scikit_learn-1.3.2.dist-info	scikit-learn	1.3.2	conda	scikit-learn	conda	scikit-learn 1.3.2	0	0	0	0	0
+scipy-1.8.0.dist-info	scipy	1.8.0	conda	scipy	conda	scipy 1.8.0	0	0	0	0	0
+seaborn-0.12.2.dist-info	seaborn	0.12.2	pip		pip-live		55	40	40	40	40
+session_info-1.0.0.dist-info	session-info	1.0.0	pip		pip-live		3	3	3	3	3
+setuptools-67.7.2-py3.11.egg-info	setuptools	67.7.2		setuptools	conda	setuptools 67.7.2	0	0	0	0	0
+six-1.16.0.dist-info	six	1.16.0	conda	six	conda	six 1.16.0	0	0	0	0	0
+statsmodels-0.14.0rc0.dist-info	statsmodels	0.14.0rc0	pip		pip-live		1389	40	40	40	40
+stdlib_list-0.8.0.dist-info	stdlib-list	0.8.0	pip		pip-live		14	14	14	14	14
+sympy-1.11.1.dist-info	sympy	1.11.1	pip		pip-live		1504	40	40	40	40
+threadpoolctl-3.1.0.dist-info	threadpoolctl	3.1.0	pip		stale: files replaced	threadpoolctl 3.5.0	1	1	1	1	0
+threadpoolctl-3.5.0.dist-info	threadpoolctl	3.5.0	conda	threadpoolctl	conda	threadpoolctl 3.5.0	0	0	0	0	0
+torch-2.0.0.dist-info	torch	2.0.0	pip		pip-live		9695	40	40	40	40
+torchvision-0.15.1.dist-info	torchvision	0.15.1	pip		pip-live		192	40	40	40	40
+tqdm-4.65.0.dist-info	tqdm	4.65.0	pip		pip-live		35	35	35	35	35
+triton-2.0.0.dist-info	triton	2.0.0	pip		pip-live		31	31	31	29	29
+typing_extensions-4.5.0.dist-info	typing_extensions	4.5.0	pip		pip-live		1	1	1	1	1
+tzdata-2023.3.dist-info	tzdata	2023.3	pip		stale: files gone		625	40	0	0	0
+umap_learn-0.5.3.dist-info	umap-learn	0.5.3	pip		pip-live		11	11	11	11	11
+urllib3-2.0.1.dist-info	urllib3	2.0.1	pip		pip-partial		33	33	4	4	4
+wheel-0.40.0-py3.11.egg-info	wheel	0.40.0		wheel	conda	wheel 0.40.0	0	0	0	0	0
+zarr-2.14.2.dist-info	zarr	2.14.2	pip		pip-live		42	40	40	40	40
+zipp-3.15.0.dist-info	zipp	3.15.0	pip		pip-live		2	2	2	2	2

@@ -1,3 +1,5 @@
+# Modified from scrattch.mapping (mapping functions of R/HANN.R, commit d722c0c), (c) Allen Institute, licensed under GPL-3.
+# Changed for the HY-EA analyses (Kim et al.), 2023-2026. See third_party/README.md and third_party/LICENSE.
 ##
 # HKNN_util.R : utility function for Hierarchical Approximate Nearest Neighbor mapping
 # 

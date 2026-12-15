@@ -33,7 +33,7 @@ source("group_dot_plot_legend.R")
 source("modified_add_group_xpos.R")
 source("plot_constellation.R")
 source("umap.R")
-devtools::source_gist("https://gist.github.com/cvanvelt/e0e48336f01c49aa616aaab4abf997d8")
+# (a gist was sourced here; its functions are not used by this script, and addSmallLegend is defined below)
 
 addSmallLegend <- function(myPlot, pointSize = 0.75, textSize = 6, spaceLegend = 0.5, ncol=1) {
   myPlot +

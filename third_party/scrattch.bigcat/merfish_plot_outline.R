@@ -1,4 +1,6 @@
-# merfish_plot.R
+# Modified from scrattch.bigcat (R/merfish_plot.R, commit 90b8e49), (c) Allen Institute, licensed under GPL-3.
+# Changed for the HY-EA analyses (Kim et al.), 2023-2026. See third_party/README.md and third_party/LICENSE.
+# merfish_plot_outline.R
 # Helper/utility function sourced by the HY-EA R analysis scripts. See README.
 # External data paths, where present, are placeholders ("path/to/...").
 
@@ -27,38 +29,19 @@ plot_sections <- function(merfish.anno,
     x_coord <- paste0(coord.to.use,"_x")
     y_coord <- paste0(coord.to.use,"_y")
     
-    #rd.dat = as.data.frame(merfish.anno[,c(x_coord,y_coord)])  
-    
-    rd.dat <- data.frame(
-          x = merfish.anno[[x_coord]],
-         y = merfish.anno[[y_coord]]
-       )
-    colnames(rd.dat) = c(x_coord, y_coord)
-    row.names(rd.dat) = merfish.anno$cell_id
-    
+    rd.dat = as.data.frame(merfish.anno[,c(x_coord,y_coord)])  
     if(isTRUE(negative.y)){
       rd.dat[,2] = - rd.dat[,2]
     }
-  
-    # Global limits once
-    xlims <- range(rd.dat[, x_coord], na.rm=TRUE)
-    ylims <- range(rd.dat[, y_coord], na.rm=TRUE)
-    
-    xmid <- mean(xlims)
-    ymid <- mean(ylims)
-  
-    
+
+    row.names(rd.dat) = merfish.anno$cell_id
     meta = setNames(merfish.anno[[meta.f]], merfish.anno$cell_id)
-    meta.section = merfish.anno %>% 
-      filter(cell_id %in% select.cells & section %in% sections) %>% 
-      select(one_of(c(meta.f, "section"))) %>% 
-      group_by_at(vars(one_of(meta.f)))  %>% 
-      summarise(select.section = names(which.max(table(section))))
+    meta.section = merfish.anno %>% filter(cell_id %in% select.cells & section %in% sections) %>% select(one_of(c(meta.f, "section"))) %>% group_by_at(vars(one_of(meta.f)))  %>% summarise(select.section = names(which.max(table(section))))
     select.meta.section = setNames(meta.section[["select.section"]],meta.section[[meta.f]])
     
     g.list=list()
     for(sec in sections){
-     # print(sec)
+      print(sec)
       all.cells = intersect(merfish.anno %>% filter(section==sec) %>% pull(cell_id),row.names(rd.dat))      
       select.rd.dat = rd.dat[all.cells,]      
       if(plot.option=="folded"){
@@ -89,18 +72,6 @@ plot_sections <- function(merfish.anno,
         select.rd.dat = select.rd.dat[select.rd.dat[,y_coord]<=cutoff.yt,,drop=F]
         
       }
-      
-      # Center section within global box
-      sec.cx <- mean(select.rd.dat[,x_coord], na.rm=TRUE)
-      sec.cy <- mean(select.rd.dat[,y_coord], na.rm=TRUE)
-      
-      dx <- xmid - sec.cx
-      dy <- ymid - sec.cy
-      
-      select.rd.dat[,x_coord] <- select.rd.dat[,x_coord] + dx
-      select.rd.dat[,y_coord] <- select.rd.dat[,y_coord] + dy
-      
-      
       fg.cells = intersect(select.cells, row.names(select.rd.dat))
       cl.size = table(meta[fg.cells])      
       if(length(fg.alpha)>1){
@@ -115,6 +86,10 @@ plot_sections <- function(merfish.anno,
       }
       label.meta = names(select.meta.section)[select.meta.section==sec]      
       label.meta = union(label.meta, names(tail(sort(cl.size[cl.size > 0]), label.top)))
+      if(length(label.meta)==0){
+        label.meta = NULL
+        label.center=F
+              }
       g.list[[sec]]=plot_RD_highlight(select.rd.dat,
               meta=meta,
               meta.col=meta.col,
@@ -123,14 +98,11 @@ plot_sections <- function(merfish.anno,
               fg.alpha=select.fg.alpha, 
               fg.cex=select.fg.cex, 
               label.cex=label.cex,
-              xlims = xlims,
-              ylims = ylims,
               ...
-              )      + coord_fixed(xlim=xlims, ylim=ylims, expand=FALSE)
+              )      
     }
     
     if(!is.null(plot.ccf)){
-      require(ggforce)
       for(sect in names(g.list)){
         print(sect)
         
@@ -145,12 +117,15 @@ plot_sections <- function(merfish.anno,
         plot.meta <- g.list[[sect]][["data"]]
         
         plot.meta <- plot.meta %>% 
-          left_join(hull.df[,c(x_coord,y_coord,"CCF_bin_x", "CCF_bin_y",ccf.column)], by=c("Dim1"=x_coord, "Dim2"=y_coord) ) 
+          left_join(hull.df[,c(x_coord,y_coord,"CCF_bin_x", "CCF_bin_y",ccf.column)], 
+                    by=c("Dim1"=x_coord, "Dim2"=y_coord) ) 
         
         g.list[[sect]] <- g.list[[sect]] + #theme_bw() + 
           ggnewscale::new_scale_color() +
           geom_mark_hull(data = plot.meta %>% ungroup(), inherit.aes = F,
-                         aes( x=Dim1, y=Dim2, filter = get(ccf.column) %in% plot.ccf),
+                         aes( x=Dim1, y=Dim2,
+                              group = get(ccf.column), 
+                              filter = get(ccf.column) %in% plot.ccf),
                          lwd = 0.1,
                          concavity = 5,
                          expand=0,
@@ -194,7 +169,7 @@ plot_gene_sections <- function(merfish.anno, big.dat=NULL, gene.exp=NULL, gene, 
     return(g.list)
   }
 
-
+sections = c("1199651066","1199651048", "1199651036","1199651018", "1199651005","1199650975","1199650968","1199650938")
 
 
 

@@ -65,8 +65,8 @@ merfish.anno$species = merfish.anno$specimen
 merfish.anno$specimen = exp.info$specimen[sdx]
 
 merfish.data = ann$X
-save(merfish.anno, file="path/to/",pre_mfish[4],".anno.rda")
-save(merfish.data, file="path/to/",pre_mfish[4],".data.rda")
+save(merfish.anno, file=paste0("path/to/",pre_mfish[4],".anno.rda"))
+save(merfish.data, file=paste0("path/to/",pre_mfish[4],".data.rda"))
 
 merfish.anno.qc = merfish.anno %>% filter(final_qc_passed %in% "TRUE")
 merfish.anno.qc = merfish.anno.qc %>% filter((volume > 100) & (volume < 3000))
@@ -84,18 +84,18 @@ scale.factor = c(10000,10000000)
 merfish.data.norm <- merfish.data.count/merfish.anno.qc$volume*scale.factor[1]
 merfish.data.norm <- merfish.data.norm/merfish.anno.qc$total.count.section*scale.factor[2]
 
-save(merfish.anno.qc, file="path/to/",pre_mfish[4],".anno.qc.rda")
-save(merfish.data.count, file="path/to/",pre_mfish[4],".data.count.rda")
-save(merfish.data.norm, file="path/to/",pre_mfish[4],".data.norm.rda")
+save(merfish.anno.qc, file=paste0("path/to/",pre_mfish[4],".anno.qc.rda"))
+save(merfish.data.count, file=paste0("path/to/",pre_mfish[4],".data.count.rda"))
+save(merfish.data.norm, file=paste0("path/to/",pre_mfish[4],".data.norm.rda"))
 rm(ann)
 
 ##########################################################################################
 # DE Analysis (pre) - rf
-load("path/to/",pre_mfish[4],".anno.rda")
-load("path/to/",pre_mfish[4],".data.rda")
-load("path/to/",pre_mfish[4],".anno.qc.rda")
-load("path/to/",pre_mfish[4],".data.count.rda")
-load("path/to/",pre_mfish[4],".data.norm.rda")
+load(paste0("path/to/",pre_mfish[4],".anno.rda"))
+load(paste0("path/to/",pre_mfish[4],".data.rda"))
+load(paste0("path/to/",pre_mfish[4],".anno.qc.rda"))
+load(paste0("path/to/",pre_mfish[4],".data.count.rda"))
+load(paste0("path/to/",pre_mfish[4],".data.norm.rda"))
 
 ind_scVI = 3
 

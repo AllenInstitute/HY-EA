@@ -69,11 +69,11 @@ class.color <- setNames(
 
 ##########################################################################################
 # DE Analysis (pre) - rf
-load("path/to/",pre_mfish[4],".anno.rda")
-load("path/to/",pre_mfish[4],".data.rda")
-load("path/to/",pre_mfish[4],".anno.qc.rda")
-load("path/to/",pre_mfish[4],".data.count.rda")
-load("path/to/",pre_mfish[4],".data.norm.rda")
+load(paste0("path/to/",pre_mfish[4],".anno.rda"))
+load(paste0("path/to/",pre_mfish[4],".data.rda"))
+load(paste0("path/to/",pre_mfish[4],".anno.qc.rda"))
+load(paste0("path/to/",pre_mfish[4],".data.count.rda"))
+load(paste0("path/to/",pre_mfish[4],".data.norm.rda"))
 
 ind_scVI = 3
 
@@ -112,7 +112,7 @@ ind_Exp_con[,2] <- c(2,3,3)
 ######################
 # for the case of RF-label transfer
 ######################
-fname_rf = paste0("path/tp/AIT21_",querystr,"_",selected_label,".rfprob",pfix,".rda")
+fname_rf = paste0("path/to/AIT21_",querystr,"_",selected_label,".rfprob",pfix,".rda")
 load(fname_rf)
 sdx = match(anno.df$cell_id,y$sample_id)
 anno.df$rf_prob = y$prob[sdx]

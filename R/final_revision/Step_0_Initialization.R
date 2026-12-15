@@ -22,7 +22,7 @@ fpath_out <- "path/to/2023_HY-EA/submission_2"   # NOTE: earlier project folder 
 fpath_out_new <- "path/to/2023_HY-EA/submission_4"   # NOTE: project folder (Data/, Analysis/) used by all Step scripts
 fpath_WB <- "path/to/WB_atlas/Common/"   # NOTE: AIT21 whole-mouse-brain files: cl.clean.rda, anno.df.v9.parquet, atlas_brain_638850.meta.rda
 fpath_CV <- "path/to/other_scripts/"   # NOTE: not used by the Step scripts
-fpath_R <- "path/to/Source_file"   # NOTE: folder with the R helpers sourced by Step_1 and Step_4 (see README)
+fpath_R <- "path/to/Source_file"; fpath_bigcat <- "path/to/HY-EA/third_party/scrattch.bigcat"; fpath_HANN <- "path/to/HY-EA/third_party/scrattch.mapping/Step_1"   # NOTE: folder with the R helpers sourced by Step_1 and Step_4 (see README); fpath_bigcat and fpath_HANN (added for the deposit): the GPL-3 helpers in third_party/
 
 library(googlesheets4)
 tmp=googlesheets4::gs4_deauth()

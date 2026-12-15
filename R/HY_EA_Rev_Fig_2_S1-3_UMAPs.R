@@ -138,7 +138,7 @@ for(prefix in names(cl.group)){
   alpha=0.5
   dpi = 300
   
-  umap.fn = file.path("path/to/",prefix, ".umap.2d.csv")
+  umap.fn = file.path("path/to", paste0(prefix, ".umap.2d.csv"))   # NOTE: folder of the run_umap.py outputs
   umap.df = as.data.frame(fread(umap.fn,header=TRUE))
   row.names(umap.df) = umap.df[[1]] 
   umap.df = umap.df[,-1]
@@ -395,8 +395,8 @@ for(prefix in names(cl.group)[1]){
 
 
 
-#library(Hmisc,lib.loc = file.path(PROJECT_ROOT, "mct-t200/Cindy_analysis/my_Tools/myPY/envs/r4_env/lib/R/library"))
-#library(ggforce,lib.loc = file.path(PROJECT_ROOT, "mct-t200/Cindy_analysis/my_Tools/myPY/envs/r4_env/lib/R/library"))
+#library(Hmisc)
+#library(ggforce)
 
 
 
@@ -456,8 +456,8 @@ for(prefix in names(cl.group)[2:4]){
   #save(knn.cl.df, cl.center.df, file="HEAD.st.graph.rda")
   #load("HEAD.st.graph.rda")
   
-  #library(Hmisc,lib.loc = file.path(PROJECT_ROOT, "mct-t200/Cindy_analysis/my_Tools/myPY/envs/r4_env/lib/R/library"))
-  #library(ggforce,lib.loc = file.path(PROJECT_ROOT, "mct-t200/Cindy_analysis/my_Tools/myPY/envs/r4_env/lib/R/library"))
+  #library(Hmisc)
+  #library(ggforce)
   
   
   

@@ -30,6 +30,8 @@ files/
 *.parquet
 # ...except this small lookup table (scVI batch index -> dataset name)
 !R/final_revision/1_data_prep/scvi_batch_mapping.csv
+# ...and the cell-type lists read by three figure scripts
+!R/tables/*.csv
 
 # Python
 __pycache__/

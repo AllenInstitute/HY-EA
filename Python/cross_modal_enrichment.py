@@ -8,7 +8,9 @@ rising with cell number in both modalities).
 
 snRNA-seq calls : activity score (Glass's delta; call.csv) and Fos pseudobulk edgeR
 MERFISH calls   : Fos, cell-level Wilcoxon on subsampled cells (wilcox_rf_filtered_sub; padj < 0.01, log2FC > 1)
-                  and Fos pseudobulk edgeR (padj < 0.05, log2FC > 1)
+                  (an earlier version also used a MERFISH pseudobulk edgeR call; it is not used in the paper and was
+                  removed, which leaves every reported statistic unchanged; only the unreported bootstrap CI of the
+                  observed/expected ratio, which shares one random stream across rows, can differ)
 Universes       : label intersection (the original 238 Stat_supertype.mat x MERFISH labels, untested counted as
                   not activated, as before) and
                   jointly assessable (tested in both modalities; Fos dropped by the FindMarkers fold-change
@@ -37,7 +39,6 @@ SN_EDGER_SUMMARY = f"{S4}/Analysis/DEG/F_xlarge_HVG/pseudobulk_edgeR_st_LRT_summ
 AS_DIR = (f"{S4}/Analysis/Activity_score/AS_v2/results/All/AS_PCA_all/"
           "cell_original_supertype_glass1_numst20_numb15_as-st_rf_F_xlarge_HVG_gs-rPRG_T_rPRG_H_dPRG_T")
 MER_WILCOX = f"{S4}/Analysis/DEG/MERFISH/AIT21_Mfish.MERFISH_supertype_wilcox_rf_filtered_sub"
-MER_EDGER = f"{S4}/Analysis/DEG/MERFISH/AIT21_Mfish.MERFISH_supertype_edgeR_rf_filtered"
 OUT = "cross_modal_enrichment_results.xlsx"
 
 GENE = "Fos"
@@ -104,14 +105,6 @@ def mer_fos_wilcox(labels, pair):
     return pd.Series(out)
 
 
-def mer_fos_edger(labels, pair):
-    df = pd.read_csv(f"{MER_EDGER}/DE_edgeR_supertype_{pair}_LRT.csv",
-                     usecols=["cell_type", "gene", "avg_logFC", "p_val_adj"])
-    fos = df[df.gene == GENE].set_index("cell_type")
-    return pd.Series({lab: call(fos.at[lab, "p_val_adj"], fos.at[lab, "avg_logFC"], 0.05) if lab in fos.index else NA
-                      for lab in labels})
-
-
 def nuclei_count(labels, contrast, edger_contrast):
     """snRNA-seq nuclei (test + control) from the activity-score run, else from the pseudobulk edgeR summary."""
     r = pd.read_csv(f"{AS_DIR}/all_results.csv").query("contrast == @contrast").set_index("unit_label")
@@ -136,7 +129,6 @@ def build_calls():
             "snRNA_Fos_edgeR": fos_sn.values,
             "snRNA_Fos_expressed": fos_expr.values,
             "MERFISH_Fos_wilcox_sub": mer_fos_wilcox(labels, pair).values,
-            "MERFISH_Fos_edgeR": mer_fos_edger(labels, pair).values,
         })
         tables.append(t)
     return pd.concat(tables, ignore_index=True)
@@ -232,7 +224,7 @@ def main():
     for name in CONTRASTS:
         t = calls[calls.contrast == name]
         for sn_col in ["snRNA_activity_score", "snRNA_Fos_edgeR"]:
-            for mer_col in ["MERFISH_Fos_wilcox_sub", "MERFISH_Fos_edgeR"]:
+            for mer_col in ["MERFISH_Fos_wilcox_sub"]:
                 universes = {
                     "label_intersection": t["in_label_intersection_238"].values,
                     "jointly_assessable": ((t[sn_col] != NA) & (t[mer_col] != NA)).values,

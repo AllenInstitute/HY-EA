@@ -10,12 +10,29 @@ Ocean.
 
 > **scVI model of the final manuscript.** The final revision retrained scVI on 6,000
 > highly variable genes, selected with dataset as the batch key by Case #1 of
-> `R/final_revision/1_data_prep/Step_3_scVI_data_prep_v3.R` (input file [●]). That model
-> was trained with scvi-tools 1.0.4 in the Code Ocean capsule "AIT21 HY-EA Integration
-> (new)_gene_filtered", run [●], commit [●]. Its training script is [●]. The scVI scripts
-> in this folder are earlier versions, kept for the record: `run_scVI.py` (input
-> `/data/HYEA_v4/HYEA.h5ad`, batch key `batch`), and `run_scVI_pt2.py` and
+> `R/final_revision/1_data_prep/Step_3_scVI_data_prep_v3.R` (input file
+> `HY_EA.AIT21_F.HVG.h5ad`). That model was trained with scvi-tools 1.0.4 (Python 3.11) in the
+> Code Ocean capsule "AIT21 HY-EA Integration (new)_gene_filtered", run 1928171
+> (computation 6ef287ba-d16a-414e-ae35-92a9663150c6). Its training script is
+> `run_scVI_AIT21.py`. The RF label transfer that follows uses `run_RF.py` (called by
+> `R/final_revision/2_label_transfer_QC/Step_4_RF_label_transfer_v3.R`).
+>
+> **scVI model of the behavior MERFISH data.** `run_scVI_AIT21_MERFISH.py` integrates the
+> behavior MERFISH cells with the reference (491 genes, technology as the batch key,
+> 256 hidden units x 3 layers, 32 latent dimensions; scvi-tools 1.0.4). Its input is built by
+> `R/behavior_MERFISH/prepare_data_MERFISH_scVI.R`, and the RF label transfer and mapping QC
+> that follow are in `R/behavior_MERFISH/`.
+>
+> The other scVI scripts in this folder are earlier versions, kept for the record: `run_scVI.py`
+> (input `/data/HYEA_v4/HYEA.h5ad`, batch key `batch`), and `run_scVI_pt2.py` and
 > `run_scVI_hyperparameter_tuning.py` (HEAD reference data, 2,000 HVGs, no batch key).
+>
+> **Files moved to `third_party/`.** `HANN_utils.R`, `HANN_prepareTaxonomy.R`,
+> `hmapping_util_cloud.R` and `map_knn_cloud.R` (now in `third_party/scrattch.mapping/scVI_capsule/`)
+> and `markers.parquet_cloud.R` (now in `third_party/scrattch.bigcat/`) are modified copies of
+> GPL-3 code from scrattch.mapping and scrattch.bigcat. They stay under GPL-3 (see
+> `third_party/README.md`). The capsule scripts source them from `/code/`; to run the capsule,
+> copy them back into this folder.
 
 ---
 
