@@ -1,3 +1,5 @@
+# Modified from scrattch.bigcat (R/reduceDimension_plot.R, v0.0.5, commit 90b8e49), (c) Allen Institute, licensed under GPL-3.
+# Changed for the HY-EA analyses (Kim et al.), 2023-2026. See third_party/README.md and third_party/LICENSE.
 # reduceDimension_plot.R
 # Helper/utility function sourced by the HY-EA R analysis scripts. See README.
 # External data paths, where present, are placeholders ("path/to/...").

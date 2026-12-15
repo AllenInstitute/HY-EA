@@ -1,3 +1,5 @@
+# Modified from scrattch.mapping (R/HANN_prepareTaxonomy.R, commit d722c0c), (c) Allen Institute, licensed under GPL-3.
+# Changed for the HY-EA analyses (Kim et al.), 2023-2026. See third_party/README.md and third_party/LICENSE.
 #' run_prepareTaxonomy_from_adata : call prepareTaxonomy() from h5ad file
 #'
 #' @param adata               anndata (default: genes x cells)

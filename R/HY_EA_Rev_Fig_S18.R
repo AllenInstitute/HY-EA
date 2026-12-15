@@ -30,11 +30,11 @@ exp.info = read.csv("hyea_qc_tracker.csv", header = TRUE, colClasses = "characte
 
 ##########################################################################################
 # Load Behavior + MERFISH data
-load("path/to/",pre_mfish[4],".anno.rda")
-load("path/to/",pre_mfish[4],".data.rda")
-load("path/to/",pre_mfish[4],".anno.qc.rda")
-load("path/to/",pre_mfish[4],".data.count.rda")
-load("path/to/",pre_mfish[4],".data.norm.rda")
+load(paste0("path/to/",pre_mfish[4],".anno.rda"))
+load(paste0("path/to/",pre_mfish[4],".data.rda"))
+load(paste0("path/to/",pre_mfish[4],".anno.qc.rda"))
+load(paste0("path/to/",pre_mfish[4],".data.count.rda"))
+load(paste0("path/to/",pre_mfish[4],".data.norm.rda"))
 
 ind_scVI = 3
 
@@ -69,7 +69,7 @@ nsub = 5000
 
 selected_label = paste0(cl.res,"_id_label")
 
-load(fname_rf)
+fname_rf = paste0("path/to/AIT21_",querystr,"_",selected_label,".rfprob.rda"); load(fname_rf)   # NOTE: fname_rf was not defined in this script; named as in S19.R (pfix ""). The deposited MERFISH RF and kNN runs are at supertype level (cl.res = "supertype")
 anno.df$rf_prob = y$prob
 anno.df$rf_pred = y$pred
 

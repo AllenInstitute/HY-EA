@@ -1,4 +1,7 @@
 # HY_EA_Rev_Fig_S8.R
+# SUPERSEDED in the final revision; kept for the record only (see superseded/README.md).
+# This version read the labels from pred_df.csv of an earlier scVI run (HYEA_v4). The final
+# figure uses the Step_4 RF labels: R/HY_EA_Rev_Fig_S8_v3.R.
 # Supplementary Fig. 2: subclass composition of CCF structures and comparison with external datasets.
 #
 # Part of the HY-EA analysis code (Allen Institute; MATLAB + R) accompanying

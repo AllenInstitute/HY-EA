@@ -1,3 +1,5 @@
+# Modified from scrattch.mapping (kNN helpers of R/HANN_utils.R, commit d722c0c), (c) Allen Institute, licensed under GPL-3.
+# Changed for the HY-EA analyses (Kim et al.), 2023-2026. See third_party/README.md and third_party/LICENSE.
 library(Matrix)
 library(dplyr)
 library(scrattch.hicat)

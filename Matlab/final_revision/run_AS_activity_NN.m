@@ -6,7 +6,9 @@
 % Kim et al., "Molecular and functional organization of hypothalamus and
 % amygdala neuron types".
 % External data paths appear as placeholders ("path/to/...") - edit them to your local
-% paths. Add Matlab/AS_v2 to the MATLAB path.
+% paths. Add Matlab/AS_v2 to the MATLAB path. Needs hex2rgb and brewermap (MATLAB File Exchange).
+% Inputs: meta_NN_F.HY_EA_F.csv and sc/st.df.act.NN_HANN.csv (R/HY_EA_Rev_Fig_S16_v3.R); activity
+% scores st_HANN_NN_F_* (Step_6_AS_benchmarking_v3.R, non-neuronal branch).
 
 %% Load metadata
 fname.dat = 'F';
@@ -122,18 +124,6 @@ st_act.fname_l = replace(st_act.fname,'_','-');
 cl_act.fname_l = replace(cl_act.fname,'_','-');
 fname_roi = {'All','ROI-1','ROI-2','ROI-3','ROI-4'}; num_roi = length(fname_roi);
 
-IEG_name = ["rPRG_T","rPRG_H","IEG_Kim","rPRG_T_dPRG_T","rPRG_T_rPRG_H",...
-    "rPRG_T_rPRG_H_dPRG_T","rPRG_T_rPRG_H_IEG_Kim","rPRG_T_rPRG_H_dPRG_T_IEG_Kim"];
-
-IEGs = table2cell(readtable(['path/to/IEG_set/' IEG_name{l} '.txt'],'ReadVariableNames',0)); 
-IEGs_r = table2array(readtable('path/to/IEG_set/Tyssowski_1.txt','ReadVariableNames',0));
-IEGs_r_sorted = {'Fos','Fosb','Junb','Nr4a1','Egr1','Egr2','Egr3','Egr4',...
-    'Arc','Btg2','Dusp1','Dusp5','Ier2','Gadd45g','Npas4','Amigo3','Klf4','Maff','Ppp1r15a'};
-tmp = readtable([fpath_pre '/Materials/Smith_et_al_2019/elife-47889-supp4-v2.csv'],ReadRowNames=true,ReadVariableNames=true);
-Gene_NP = table2array(tmp(2:end,1));
-tmp = readtable([fpath_pre '/Materials/Smith_et_al_2019/elife-47889-supp5-v2.csv']);
-Gene_NPR = table2array(tmp(4:end,1));
-
 %% Compute/plot AS
 fpath_AS_pre = [fpath '/Analysis/Activity_score/st_' type_label{n} '_NN_' fname.dat '_All'];
 fname.meta_d = fname.meta;
@@ -170,6 +160,7 @@ R = AS_activity(Type_AS, Type_mode, thr_eff, 'type_label', type_label{n},...
 %     'min_cells_replicate', 3, 'roi_d', ind_roi_d);
 
 %% Dotplots for Activity score - Part #1
+% Reads the ROI-4, animal_ttest results: run the ROI-specific lines of the section above first.
 ind_roi_d = 4; fig_title = [roi_d.levels{ind_roi_d} ' - ' Type_mode];
 % Type_mode = 'cell_original';
 Type_mode = 'animal_ttest';
@@ -304,10 +295,10 @@ end
 fname_pre = [fpath '/Figures/scratch/Fig_3/csv/'];
 T1 = table(ref_cl_id,ref_cl_id_label,'VariableNames',{[cl_level '_id'],[cl_level '_id_label']}); 
 T2 = array2table(eff_size','VariableNames',Beh_label); T = [T1 T2];
-writetable(T,[fname_pre 'AS_eff_' cl_level '.csv']);
+writetable(T,[fname_pre 'AS_eff_NN_' cl_level '.csv']);   % _NN_: keeps the Fig. 3 neuronal tables
 T2 = array2table(log_FDR_sig','VariableNames',Beh_label); T = [T1 T2];
-writetable(T,[fname_pre 'AS_FDR_' cl_level '.csv']);
+writetable(T,[fname_pre 'AS_FDR_NN_' cl_level '.csv']);
 T2 = cell2table(AS_color','VariableNames',Beh_label); T = [T1 T2];
-writetable(T,[fname_pre 'AS_color_' cl_level '.csv']);
+writetable(T,[fname_pre 'AS_color_NN_' cl_level '.csv']);
 
 

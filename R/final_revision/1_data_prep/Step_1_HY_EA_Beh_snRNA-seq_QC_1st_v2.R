@@ -72,10 +72,10 @@ fpath_out_new <- "path/to/2023_HY-EA/submission_4"   # NOTE: project folder (Dat
 fpath_data <- file.path(fpath_out_new,"Data/behavior_snRNA-seq")
 Mapping_DIR <- file.path(fpath_out_new,"Analysis/Mapping")
 
-source(file.path(fpath_R,"Mapping/HANN.R"))
-source(file.path(fpath_R,"Mapping/HANN_build.R"))
-source(file.path(fpath_R,"Mapping/HANN_utils.R"))
-source(file.path(fpath_R,"Mapping/HANN_prepareTaxonomy.R"))
+source(file.path(fpath_HANN,"HANN.R"))   # NOTE: was fpath_R/Mapping/; repo: third_party/scrattch.mapping/Step_1 (fpath_HANN, Step_0)
+source(file.path(fpath_HANN,"HANN_build.R"))
+source(file.path(fpath_HANN,"HANN_utils.R"))
+source(file.path(fpath_HANN,"HANN_prepareTaxonomy.R"))
 
 i<-7   # NOTE: run lines 80-104 for each dataset in turn, i = 1 to 7 (the file was saved at i = 7)
 load(paste0(fpath_data,"/Counts.HY_EA_",i,".rda"))

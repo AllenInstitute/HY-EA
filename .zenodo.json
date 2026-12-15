@@ -1,0 +1,25 @@
+{
+  "title": "HY-EA analysis code",
+  "upload_type": "software",
+  "description": "<p>R, MATLAB and Python code used for data analysis and figure generation in the manuscript \"Molecular and functional organization of hypothalamus and amygdala neuron types\" (Kim et al.): integration of single-cell/single-nucleus RNA-seq and MERFISH datasets with the Allen Brain Cell Whole Mouse Brain taxonomy, and analysis of cell-type activity and gene expression across innate behaviors. See README.md for the scripts behind each figure.</p>",
+  "creators": [
+    {
+      "name": "Kim, Dong-Wook",
+      "affiliation": "Allen Institute for Brain Science",
+      "orcid": "0000-0002-5497-5853"
+    }
+  ],
+  "license": "other-nc",
+  "access_right": "open",
+  "keywords": [
+    "hypothalamus",
+    "extended amygdala",
+    "single-cell RNA-seq",
+    "MERFISH",
+    "cell types",
+    "scVI",
+    "innate behavior",
+    "immediate early genes"
+  ],
+  "notes": "Licence: Allen Institute Software License (2-clause BSD plus a non-commercial clause; see LICENSE). Files in third_party/ are licensed under GPL-3.0 (see third_party/LICENSE and third_party/README.md)."
+}

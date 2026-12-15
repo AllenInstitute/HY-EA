@@ -1,3 +1,5 @@
+# Modified from scrattch.bigcat (R/markers.parquet.R), (c) Allen Institute, licensed under GPL-3.
+# Changed for the HY-EA analyses (Kim et al.), 2023-2026. See third_party/README.md and third_party/LICENSE.
 get_gene_score_ds <- function(ds, to.add, genes, cl.bin, de=NULL, max.num=1000, mc.cores=20)
 {
   require(doMC)

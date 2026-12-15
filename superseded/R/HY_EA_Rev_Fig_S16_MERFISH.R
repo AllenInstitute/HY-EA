@@ -1,4 +1,7 @@
 # HY_EA_Rev_Fig_S16_MERFISH.R
+# SUPERSEDED in the final revision; kept for the record only (see superseded/README.md).
+# Replaced by R/HY_EA_Rev_Fig_S16_v3.R, which also writes the non-neuronal cell-type tables and
+# metadata used for ED Fig. 13a and uses the Step_4 RF labels.
 # Extended Data Fig. 13b-e: behaviorally activated non-neuronal clusters on MERFISH sections (ROI-1 to ROI-4).
 #
 # Part of the HY-EA analysis code (Allen Institute; MATLAB + R) accompanying

@@ -37,7 +37,7 @@ st.df.act$X <- NULL
 # dat.name = "F"; 
 # load(paste0(fpath_out_new,"/Data/behavior_snRNA-seq/NN_F.HY_EA_",dat.name,".rda"))
 # obj <- NN_F.HY_EA
-# st.df.act <- read.csv(paste0(fpath_out_new, "/Data/csv/cell_type_info/st.df.act.NN_HANN.csv"), header = TRUE)
+# st.df.act <- read.csv(paste0(fpath_out_new, "/Data/csv/cell_type_info/NN_",dat.name,"/st.df.act.NN_HANN.csv"), header = TRUE)   # NOTE: folder written by R/HY_EA_Rev_Fig_S16_v3.R
 # st.df.act$X <- NULL
 
 # dat.name = "F"; ind_roi_d = 4
@@ -52,7 +52,7 @@ st.df.act$X <- NULL
 ################################################################################################################
 # Settings
 # type_col     <- "HANN_AIT21_supertype_id_label"
-# type_tag     <- paste0("st_HANN_NN_",roi_d.levels[ind_roi_d]); type_tag
+# type_tag     <- paste0("st_HANN_NN_",dat.name,"_",roi_d.levels[ind_roi_d]); type_tag   # NOTE: all ROIs (lines 37-41): paste0("st_HANN_NN_",dat.name,"_All"); tags as read by run_AS_activity_NN.m
 type_col     <- "rf_AIT21_supertype_id_label"     # cell-type level of the cell types below
 type_tag     <- paste0("st_rf_",fname_post)        # used in output folder names
 # type_tag     <- paste0("st_rf_",fname_post,"_s")        

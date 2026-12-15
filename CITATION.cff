@@ -19,7 +19,13 @@ authors:
 # prohibits redistribution for commercial purposes). It has no SPDX identifier, so it
 # is given by URL rather than with the "license" key.
 license-url: "https://github.com/AllenInstitute/HY-EA/blob/main/LICENSE"
+# Exception: the files in third_party/ are modified copies of GPL-3 code (scrattch.mapping,
+# scrattch.bigcat) and remain under GPL-3.0; see third_party/LICENSE and third_party/README.md.
 repository-code: "https://github.com/AllenInstitute/HY-EA"
+# The Zenodo DOI of the archived release can be added here once it is minted:
+# identifiers:
+#   - type: doi
+#     value: "10.5281/zenodo.XXXXXXX"
 # Preferred citation = the paper. To be finalized on publication (Nature).
 # Uncomment and fill in the year and DOI once available.
 # preferred-citation:

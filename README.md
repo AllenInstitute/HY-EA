@@ -83,8 +83,14 @@ The final revision (October–November 2026) changed several analyses. Their cod
   `HY_EA_Rev_Fig_S14_v1.m`, `HY_EA_Rev_Fig_S17_v3.m` and `HY_EA_Rev_Fig_S19_v1_short.m`
   make ED Figs 11, 14 and 16c–d. `Rebuttal_AS_gene_sub.m` tests the activity-score calls
   with random subsets of the IEG set;
+- `R/behavior_MERFISH/`: the behavior MERFISH pipeline before the figures: the input of its
+  scVI integration, RF label transfer and mapping QC (the scVI training script is in
+  `scVI_integration_and_label_transfer/`);
 - `Python/`: cross-modal enrichment of Fos responses (behavior snRNA-seq vs. behavior
-  MERFISH).
+  MERFISH);
+- `third_party/`: modified copies of GPL-3 code from the scrattch.mapping and scrattch.bigcat
+  packages (HANN mapping and plotting helpers), under their own licence (see [License](#license));
+- `envs/cirro38.yml`: the conda environment that the R pipeline calls through reticulate.
 
 Scripts of the July 2026 version of this repository that the final revision replaced
 are in [`superseded/`](superseded/README.md). They are kept for the record only and are
@@ -97,11 +103,11 @@ not needed to reproduce the final results.
 | Session setup of the R pipeline: packages, folder paths, taxonomy tables, IEG and other gene lists, condition and ROI levels | `R/final_revision/Step_0_Initialization.R` (lines 1–105) |
 | Summary numbers: overlap of the IEG sets (Venn diagram); replicates, libraries and cells per condition and ROI; genes and UMIs per AIT21 reference cell; sequencing depth of the behavior libraries | `R/final_revision/Step_0_Initialization.R` (lines 161–243) |
 | Behavior snRNA-seq: QC, HANN mapping and filtering of neurons and non-neuronal cells | `R/final_revision/1_data_prep/Step_1_HY_EA_Beh_snRNA-seq_QC_1st_v2.R`, `Step_2_HY_EA_Beh_snRNA-seq_QC_2nd_v2.R` |
-| Hierarchical (HANN) mapping to reference clusters | behavior snRNA-seq: `Step_1_HY_EA_Beh_snRNA-seq_QC_1st_v2.R`; `scVI_integration_and_label_transfer/` (`run_HANN_mapping.R` and its helpers) |
+| Hierarchical (HANN) mapping to reference clusters | behavior snRNA-seq: `Step_1_HY_EA_Beh_snRNA-seq_QC_1st_v2.R` with `third_party/scrattch.mapping/Step_1/`; `scVI_integration_and_label_transfer/` (`run_HANN_mapping.R`; its helpers are in `third_party/`) |
 | scVI inputs: AIT21 reference, behavior snRNA-seq and external datasets | `R/final_revision/1_data_prep/Step_3_scVI_data_prep_v3.R`; helpers in the same folder: `check_external_genes.R`, `aggregate_external_fixed.R`, `read_h5ad_parts.R`, `h5ad_to_seurat.R`, `add_obsm.R` |
 | scVI input: 6,000 highly variable genes, with dataset as the batch key | Case #1 of `R/final_revision/1_data_prep/Step_3_scVI_data_prep_v3.R`; per-dataset inputs: `R/HY_EA_Rev_Fig_S9_scVI_pre.R` |
-| scVI training | Code Ocean capsule; see `scVI_integration_and_label_transfer/README.md` |
-| RF label transfer (100 trees; up to 500 reference cells per cluster, seed 1) | `R/final_revision/2_label_transfer_QC/Step_4_RF_label_transfer_v3.R` (calls `run_RF.py`) |
+| scVI training | `scVI_integration_and_label_transfer/run_scVI_AIT21.py` (Code Ocean capsule, run 1928171); see `scVI_integration_and_label_transfer/README.md` |
+| RF label transfer (100 trees; up to 500 reference cells per cluster, seed 1) | `R/final_revision/2_label_transfer_QC/Step_4_RF_label_transfer_v3.R` (calls `scVI_integration_and_label_transfer/run_RF.py`) |
 | Mapping quality: Euclidean distance to the reference cluster centroid, averaged over 15 nearest neighbors (HNSW search) and z-scored within supertype | `R/final_revision/2_label_transfer_QC/Step_4_RF_label_transfer_v3.R` with `cal_knn_avg_zscore_dist2cl_centroid_util_new.R`; `repair_zscores.R` recomputes the z-scores of saved results without a new kNN search |
 | UMAPs before and after scVI integration (uwot) | `R/final_revision/1_data_prep/umap_pipeline.R` |
 | Activity scores per cell (seven scores) | `R/final_revision/4_activity_score/Step_6_AS_benchmarking_v3.R` (neurons; the commented input lines at its top switch it to non-neuronal cells, all or per ROI) |
@@ -109,9 +115,12 @@ not needed to reproduce the final results.
 | Cell-level and replicate-level differential activity-score tests | `Matlab/AS_v2/AS_activity.m`, `AS_lib.m`, run by `Matlab/final_revision/run_AS_activity_v2.m` (neurons) and `run_AS_activity_NN.m` (non-neuronal cells) |
 | Robustness of the calls: agreement of the two tests, nearby specifications, random subsets of the IEG set, nested cross-validation of the benchmark | `Matlab/AS_v2/AS_mode_agreement.m`, `AS_activity_compare.m`, `AS_call_support.m`, `AS_subsample_support.m`, `AS_lopo.m`; `R/final_revision/4_activity_score/Step_7_AS_IEG_subsampling.R`; `Matlab/final_revision/HY_EA_Rev_Fig_S14_v1.m`, `Rebuttal_AS_gene_sub.m` |
 | DEGs between behavioral conditions (pseudo-bulk, edgeR) | `R/final_revision/3_DEG/Step_5_DEG_v2.R`, `volcano_plot.R`; gene filtering and counts: `Matlab/final_revision/HY_EA_Rev_Fig_S17_v3.m` |
-| Behavior MERFISH: QC and Fos DE (Wilcoxon rank-sum test) | `R/HY_EA_Rev_Fig_S18.R`, `R/HY_EA_Rev_Fig_S19.R`; comparison with snRNA-seq: `Matlab/final_revision/HY_EA_Rev_Fig_S19_v1_short.m` |
+| Behavior MERFISH: scVI input (491 genes) and integration with the reference | `R/behavior_MERFISH/prepare_data_MERFISH_scVI.R`; `scVI_integration_and_label_transfer/run_scVI_AIT21_MERFISH.py` |
+| Behavior MERFISH: RF label transfer (supertype level; 200 trees, up to 3,000 reference cells per supertype, seed 1) and mapping QC (z-scored distance to the supertype median) | `R/behavior_MERFISH/map_Ref_onto_Query_RF_MERFISH.R`; `R/behavior_MERFISH/run_cal_knn_avg_zscore_MERFISH.R` with `cal_knn_avg_zscore_dist2cl_centroid_util.R` |
+| Behavior MERFISH: QC, normalization, cell filter (RF probability > 0.35, z-score < 1.25), list of testable supertypes and Fos DE (Wilcoxon rank-sum test) | `R/HY_EA_Rev_Fig_S18_19_MERFISH.R`; figure panels: `R/HY_EA_Rev_Fig_S18.R`, `R/HY_EA_Rev_Fig_S19.R`; comparison with snRNA-seq: `Matlab/final_revision/HY_EA_Rev_Fig_S19_v1_short.m` |
 | Cross-modal enrichment of Fos responses | `Python/cross_modal_enrichment.py` |
 | De novo clustering of behavior snRNA-seq neurons | `R/HY_EA_Rev_Fig_S12.R` |
+| Similarity of glutamatergic and GABAergic clusters (TF markers; Jaccard–Louvain groups) | `R/gaba_glut_analysis.R`, then `R/UMAP_constellation.R` and `R/plot_merfish.R` |
 
 The scripts in `R/final_revision/` are the versions run on the Allen Institute cluster.
 When they were added to this repository, their paths were replaced by `path/to/...`, the
@@ -151,14 +160,20 @@ ends of some lines, so the line numbers are those of the versions that ran.
   (line 170), which its commented-out lines 161–168 write; uncomment them for a first run.
 - **Python.** Step_3 (anndata, Scanpy) and Step_4 (`run_RF.py`: scikit-learn,
   imbalanced-learn) call Python through reticulate. Step_0 binds reticulate to the
-  `cirro38` conda environment; Step_4 binds it again and checks that it has
-  imbalanced-learn.
-- **Helper files.** Step_1 sources `Mapping/HANN.R`, `HANN_build.R`, `HANN_utils.R` and
-  `HANN_prepareTaxonomy.R` from `fpath_R` (versions of the last two are in
-  `scVI_integration_and_label_transfer/`). Step_4 sources `R_Util_DW.R`, which is not in
-  this repository, and `read_h5ad_parts.R` (`1_data_prep/`) and
-  `cal_knn_avg_zscore_dist2cl_centroid_util_new.R` (`2_label_transfer_QC/`), also from
-  `fpath_R`.
+  `cirro38` conda environment (`envs/cirro38.yml`, linux-64, exact versions); Step_4 binds it
+  again and checks that it has imbalanced-learn. Create it with
+  `conda env create -f envs/cirro38.yml`.
+- **Helper files.** Step_1 sources `HANN.R`, `HANN_build.R`, `HANN_utils.R` and
+  `HANN_prepareTaxonomy.R` from `fpath_HANN`, set in Step_0 to
+  `third_party/scrattch.mapping/Step_1/` (lines 75–78; the cluster run read them from
+  `fpath_R/Mapping/`). Step_4 sources `R_Util_DW.R` (`2_label_transfer_QC/`; its
+  `fill_labels()` is not called), `read_h5ad_parts.R` (`1_data_prep/`) and
+  `cal_knn_avg_zscore_dist2cl_centroid_util_new.R` (`2_label_transfer_QC/`) from `fpath_R`,
+  and `run_RF.py` from `scVI_integration_and_label_transfer/` (lines 8–9). Copy the helpers
+  into one folder for `fpath_R`, or edit the lines. Lines 90–91 of Step_4 (commented out)
+  name an older helper that was not used for the final results.
+- **Mapping-quality z-scores.** Step_4 clips the z-scores at 5 (line 153);
+  `repair_zscores.R` clips them at 3.5.
 
 ## Repository layout
 
@@ -166,10 +181,15 @@ ends of some lines, so the line numbers are those of the versions that ran.
 .
 ├── LICENSE                 # Allen Institute Software License (2-clause BSD + non-commercial clause)
 ├── CITATION.cff
+├── .zenodo.json            # metadata of the Zenodo archive
+├── envs/cirro38.yml        # conda environment called through reticulate (+ package inventories)
 ├── R/
-│   ├── Fig_pre_DW.R        #   setup for the figure scripts in R/; run first
+│   ├── Fig_pre_DW.R        #   setup for the older figure scripts in R/; run first
 │   ├── HY_EA_Rev_Fig_*.R   #   figure scripts (file names keep an earlier figure numbering; see tables)
-│   ├── Source_file/        #   helper functions sourced by the R scripts
+│   ├── gaba_glut_analysis.R, UMAP_constellation.R, plot_merfish.R  # Fig. 5, ED Fig. 19
+│   ├── tables/             #   cell-type lists read by three figure scripts
+│   ├── Source_file/        #   helper functions sourced by the R scripts (+ run_umap.py)
+│   ├── behavior_MERFISH/   #   behavior MERFISH: scVI input, RF label transfer, mapping QC
 │   └── final_revision/     #   R pipeline of the final revision (Step_0 to Step_7)
 │       ├── Step_0_Initialization.R  # session setup (packages, paths, taxonomy, gene lists); summary numbers
 │       ├── 1_data_prep/          # Step_1-3: QC and HANN mapping of behavior snRNA-seq; scVI inputs
@@ -182,7 +202,8 @@ ends of some lines, so the line numbers are those of the versions that ran.
 │   └── final_revision/     #   setup, AS_v2 runs and figure scripts of the final revision
 ├── Python/                 #   Python scripts
 ├── scVI_integration_and_label_transfer/
-│                           #   Code Ocean capsule mirror: HANN mapping, scVI integration (R + Python)
+│                           #   Code Ocean capsule mirror: HANN mapping, scVI training (R + Python), run_RF.py
+├── third_party/            #   GPL-3 code modified from scrattch.mapping and scrattch.bigcat (own LICENSE)
 └── superseded/             #   scripts replaced in the final revision (not used for the final results)
 ```
 
@@ -203,23 +224,27 @@ its figures in the final numbering.
 | Differential activity scores of Fig. 3, Fig. 4d, Fig. 6a and ED Figs 10 and 12 | scores: `R/final_revision/4_activity_score/Step_6_AS_benchmarking_v3.R`; tests: `Matlab/AS_v2/`, run by `Matlab/final_revision/run_AS_activity_v2.m` |
 | Fig. 4a (counts) | `Matlab/final_revision/HY_EA_submission_4_pre_v2.m` |
 | Fig. 4c | `R/HY_EA_Rev_Fig_4_MERFISH.R` |
+| Fig. 5a–b | `R/gaba_glut_analysis.R` |
+| Fig. 5d–e | `R/UMAP_constellation.R` (after `gaba_glut_analysis.R`) |
 | Fig. 6a (CCF heatmap) and 6b | `R/HY_EA_Rev_Fig_6.R` |
 | ED Figs 1e, 2e and 3e | `R/HY_EA_Rev_Fig_2_S1-3_MERFISH.R` |
 | ED Fig. 4b–c | `R/HY_EA_Rev_Fig_S4.R` |
 | ED Fig. 5a; Suppl. Fig. 1 | `R/HY_EA_Rev_Fig_S5-6.R` |
-| ED Fig. 6a | `R/final_revision/1_data_prep/umap_pipeline.R` |
-| ED Fig. 6b–c (RF probabilities and z-scored distances) | values: `R/final_revision/2_label_transfer_QC/Step_4_RF_label_transfer_v3.R` |
-| ED Figs 7–8 (confusion matrices) | `R/HY_EA_Rev_Fig_S9_scVI_post.R` |
+| ED Fig. 6a | `R/final_revision/1_data_prep/umap_pipeline.R`, called by `R/HY_EA_Rev_Fig_S7_v2.R` |
+| ED Fig. 6b–c (RF probabilities and z-scored distances) | values: `R/final_revision/2_label_transfer_QC/Step_4_RF_label_transfer_v3.R`; plots: `R/HY_EA_Rev_Fig_S7_v2.R` |
+| ED Figs 7–8 (confusion matrices) | `R/HY_EA_Rev_Fig_S9_10_v1.R` (cell-type lists: `R/tables/ref_cl_F.csv`, `query_cl_F.csv`) |
 | ED Fig. 9c–d (cells and neurons retained by QC) | `R/final_revision/1_data_prep/Step_1_HY_EA_Beh_snRNA-seq_QC_1st_v2.R`, `Step_2_HY_EA_Beh_snRNA-seq_QC_2nd_v2.R` |
 | ED Fig. 11 | `Matlab/final_revision/HY_EA_Rev_Fig_S14_v1.m`; robustness functions in `Matlab/AS_v2/` |
-| ED Fig. 13b–e | `R/HY_EA_Rev_Fig_S16_MERFISH.R` |
+| ED Fig. 13a | tests and dot plots: `Matlab/final_revision/run_AS_activity_NN.m`; inputs: `R/HY_EA_Rev_Fig_S16_v3.R` (cell types, metadata) and `R/final_revision/4_activity_score/Step_6_AS_benchmarking_v3.R` (scores; non-neuronal input lines) |
+| ED Fig. 13b–e | `R/HY_EA_Rev_Fig_S16_v3.R` |
 | ED Fig. 14 | `R/final_revision/3_DEG/Step_5_DEG_v2.R`; `Matlab/final_revision/HY_EA_Rev_Fig_S17_v3.m` |
-| ED Fig. 15b–c | `R/HY_EA_Rev_Fig_S18.R` |
+| ED Fig. 15b–c | `R/HY_EA_Rev_Fig_S18.R` (input objects: `R/HY_EA_Rev_Fig_S18_19_MERFISH.R`, `R/behavior_MERFISH/`) |
 | ED Fig. 16a–b | `R/HY_EA_Rev_Fig_S19.R` |
-| ED Fig. 16c–d | `Matlab/final_revision/HY_EA_Rev_Fig_S19_v1_short.m`; enrichment statistics (16d): `Python/cross_modal_enrichment.py` |
+| ED Fig. 16c–d | Fos DE: `R/HY_EA_Rev_Fig_S18_19_MERFISH.R`; plots: `Matlab/final_revision/HY_EA_Rev_Fig_S19_v1_short.m`; enrichment statistics (16d): `Python/cross_modal_enrichment.py` |
 | ED Fig. 17 | `R/HY_EA_Rev_Fig_S21.R` |
-| ED Fig. 18a–c (river plots) | `R/HY_EA_Rev_Fig_S22.R` |
-| Suppl. Fig. 2 | `R/HY_EA_Rev_Fig_S8.R` |
+| ED Fig. 18a–c (river plots) | `R/HY_EA_Rev_Fig_S22_v2.R` (cell-type list: `R/tables/info_source.csv`) |
+| ED Fig. 19 | `R/plot_merfish.R` (after `UMAP_constellation.R`) |
+| Suppl. Fig. 2 | `R/HY_EA_Rev_Fig_S8_v3.R` |
 | Suppl. Fig. 3 | `R/HY_EA_Rev_Fig_S12.R` |
 | Suppl. Fig. 6 | `R/HY_EA_Rev_Fig_S20.R` |
 
@@ -246,6 +271,36 @@ The scripts are run interactively and share a workspace:
   project folder (`fpath`) and loads the workspace that the other scripts use
   (`run_AS_activity_NN.m` sets up its own).
 
+Scripts added for the code deposit (December 2026):
+
+- **Final figure scripts.** `HY_EA_Rev_Fig_S7_v2.R`, `S8_v3.R`, `S9_10_v1.R`, `S16_v3.R`,
+  `S22_v2.R` and `HY_EA_Rev_Fig_S18_19_MERFISH.R` need `R/final_revision/Step_0_Initialization.R`,
+  including its MERFISH lines after line 105, instead of `Fig_pre_DW.R`. The first five read the
+  RF labels from `HY_EA.AIT21_all.rda`, saved by Step_4. Copy `R/tables/ref_cl_F.csv` and
+  `query_cl_F.csv` into the working folder of `S9_10_v1.R` (`Fig_S9_10/`), and
+  `R/tables/info_source.csv` into that of `S22_v2.R` (`Fig_S22/`). `S16_v3.R` writes the
+  non-neuronal tables to `Data/csv/...`; `run_AS_activity_NN.m` reads the same files from
+  `Analysis/csv/...`.
+- **Fig. 5 and ED Fig. 19.** Run `gaba_glut_analysis.R`, `UMAP_constellation.R` and
+  `plot_merfish.R` in this order, after lines 1–105 of Step_0. The similarity is computed over
+  all glutamatergic and GABAergic clusters of the whole brain; the figures highlight HY-EA.
+  `plot_merfish.R` uses the Louvain group numbers of the saved `cross.class.cor.df.rda`
+  (deposited with the data), which a new Louvain run may renumber.
+- **Behavior MERFISH.** Run `R/behavior_MERFISH/prepare_data_MERFISH_scVI.R`, then
+  `scVI_integration_and_label_transfer/run_scVI_AIT21_MERFISH.py` (Code Ocean),
+  `map_Ref_onto_Query_RF_MERFISH.R`, `run_cal_knn_avg_zscore_MERFISH.R` and
+  `R/HY_EA_Rev_Fig_S18_19_MERFISH.R`. The RF and kNN-QC scripts write files with the suffix
+  `_nsub_3000`; for the paper these were renamed by hand to the names without the suffix that
+  the figure scripts load. The output names of `HY_EA_Rev_Fig_S18_19_MERFISH.R` differ
+  slightly from those that `cross_modal_enrichment.py` and the S19 MATLAB script read (see
+  its header).
+- **GPL-3 helpers.** The plotting helpers `reduceDimension_plot.R`, `merfish_plot.R`,
+  `merfish_plot_outline.R` and `plot_constellation.R` are in `third_party/scrattch.bigcat/`
+  (`fpath_bigcat` in Step_0). The older figure scripts source them as `path/to/...` or from the
+  working folder.
+- **UMAPs.** `R/Source_file/umap.R` calls `R/Source_file/run_umap.py` (written as
+  `path/to/run_umap.py`) through `system()`; it needs Python with umap-learn 0.5.6.
+
 ## Supporting files
 
 The analysis also uses supporting files: color palettes, taxonomy tables, UMAP
@@ -259,6 +314,9 @@ available through the data archives below, or from the corresponding authors on 
 required for `Matlab/AS_v2/`, which was written and run in R2026a. It uses `anova1`,
 `multcompare`, `meanEffectSize`, `ranksum`, `ttest2`, `tcdf` and `corr`.
 
+MATLAB scripts in `Matlab/final_revision/` also use `brewermap` and `hex2rgb` from the MATLAB
+File Exchange.
+
 **R 4.3.3** with Bioconductor 3.18. Set your own R library and conda paths where the
 scripts have `.libPaths()` or `use_condaenv()` lines. Install Libra from GitHub with
 `remotes::install_github("neurorestore/Libra@7212a37")`, the version current when the
@@ -268,7 +326,8 @@ package with the same name.
 **Python.** Separate environments were used for scVI (scvi-tools), the RF label transfer
 (scikit-learn and imbalanced-learn), UMAP (umap-learn) and the cross-modal enrichment
 (NumPy, pandas, SciPy and statsmodels; statsmodels computes only a Mantel–Haenszel
-column that is not reported).
+column that is not reported). The environment called through reticulate (Step_1, Step_3,
+Step_4 and the behavior MERFISH scripts) is `envs/cirro38.yml`.
 
 The versions below are those used for the analyses in the manuscript. They match the
 manuscript's Reporting Summary.
@@ -281,8 +340,8 @@ manuscript's Reporting Summary.
 | clusterCrit | 1.3.0 | choice of clustering resolution (`intCriteria`) |
 | scrattch.hicat | 1.0.0 (commit 7f87814; https://github.com/AllenInstitute/scrattch.hicat) | cell subsampling and helper functions |
 | scrattch.bigcat | 0.0.5 (commit 90b8e49; https://github.com/AllenInstitute/scrattch.bigcat) | principal components for UMAP, constellation plots (`plot_constellation`), marker-gene selection (`select_N_markers`) |
-| Jaccard–Louvain clustering of the glutamatergic–GABAergic similarity graph |
-| ComplexHeatmap | UpSet plots and clustered heatmaps (Fig. 3) |
+| igraph |  | Jaccard–Louvain clustering of the glutamatergic–GABAergic similarity graph (`graph.adjacency`, `cluster_louvain`; `jaccard()` from scrattch.bigcat) |
+| ComplexHeatmap |  | UpSet plots and clustered heatmaps (Fig. 3) |
 | uwot | 0.2.2 | UMAPs before and after scVI integration (ED Fig. 6a) |
 | BiocNeighbors | 1.20.2 | HNSW nearest-neighbor search |
 | edgeR | 4.0.16 | DEGs between behavioral conditions (edgeR called directly) |
@@ -290,10 +349,10 @@ manuscript's Reporting Summary.
 | mixOmics | 6.26.0 | sPLS-DA activity score |
 | AUCell / UCell | 1.24.0 / 2.6.2 | rank-based activity scores |
 | MATLAB + Statistics and Machine Learning Toolbox | R2026a + 26.1 | `Matlab/AS_v2/` |
-| Python + scvi-tools | 3.11 + 1.0.4 | scVI training |
-| Python + Scanpy | 3.11 + 1.9.6 | selection of 6,000 highly variable genes |
-| Python + scikit-learn + imbalanced-learn | 3.8.16 + 1.3.2 + 0.12.4 | RF label transfer (`run_RF.py`; 100 trees) |
-| Python + umap-learn | 3.11 + 0.5.6 | UMAPs of Fig. 2 and ED Figs 1–3 (`run_umap.py`) |
+| Python + scvi-tools | 3.11 + 1.0.4 | scVI training (`run_scVI_AIT21.py`; behavior MERFISH: `run_scVI_AIT21_MERFISH.py`, scvi-tools 1.0.4) |
+| Python + Scanpy | 3.8.16 + 1.9.6 | selection of 6,000 highly variable genes |
+| Python + scikit-learn + imbalanced-learn | 3.8.16 + 1.3.2 + 0.12.4 | RF label transfer (`run_RF.py`; 100 trees; behavior MERFISH: 200 trees) |
+| Python + umap-learn | 3.11 + 0.5.6 | UMAPs of Fig. 1a, Fig. 2 and ED Figs 1–3 (`run_umap.py`) |
 | Python + SciPy | 3.12.2 + 1.13.1 | cross-modal enrichment tests |
 
 Other software used in the study but not called by this code is listed with versions in
@@ -372,12 +431,19 @@ encouragement, and support.
 
 If you use this code, please cite the manuscript above (full citation to be
 finalized on publication) and this repository. A machine-readable entry is in
-[`CITATION.cff`](CITATION.cff).
+[`CITATION.cff`](CITATION.cff). Releases of this repository are archived on Zenodo, which
+assigns each release a DOI; the DOI of the release cited in the paper will be added here.
 
 ## License
 
 Allen Institute Software License (2-clause BSD plus a non-commercial clause).
 See [LICENSE](LICENSE). © 2026 Allen Institute.
+
+**Exception:** the files in [`third_party/`](third_party/README.md) are modified copies of code
+from the scrattch.mapping and scrattch.bigcat packages, which are licensed under the GNU
+General Public License, version 3. They remain under GPL-3: see
+[`third_party/LICENSE`](third_party/LICENSE) and, for the origin and changes of each file,
+[`third_party/README.md`](third_party/README.md).
 
 ## Contact
 

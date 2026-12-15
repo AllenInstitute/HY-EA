@@ -5,8 +5,8 @@ py_config()                        # "python:" should point inside .../envs/cirr
 stopifnot(py_module_available("imblearn"))
 
 source(file.path(fpath_R,"R_Util_DW.R"))
-fpath_CK <- 'path/to'   # NOTE: folder that holds IntegrativeClustering/WholeBrain/Scripts/run_RF.py (see README)
-reticulate::source_python(file.path(fpath_CK,'IntegrativeClustering/WholeBrain/Scripts/run_RF.py'))
+fpath_CK <- 'path/to/HY-EA/scVI_integration_and_label_transfer'   # NOTE: folder with run_RF.py (in this repository; the cluster run read it from a colleague's script folder)
+reticulate::source_python(file.path(fpath_CK,'run_RF.py'))
 
 refstr = "AIT21"
 dat.name = "F"; gname.scVI = "HVG"; model.scVI = "xlarge"
@@ -87,8 +87,8 @@ for (ind_query in 1:length(query.dataset)) {
 ###########################################################################################
 # Calculate knn_avg_zscore_dist2cl_centroid
 source(file.path(fpath_R,"cal_knn_avg_zscore_dist2cl_centroid_util_new.R"))  # needs dplyr, foreach, doMC, BiocNeighbors
-# source(file.path(fpath_R,"cal_knn_avg_zscore_dist2cl_centroid_util.R"))
-# source("path/to/Utility/cal_knn_avg_zscore_dist2cl_centroid_util.R")
+# source(file.path(fpath_R,"cal_knn_avg_zscore_dist2cl_centroid_util.R"))   # NOTE: older helper, not used for the final results (the line above is)
+# source("path/to/Utility/cal_knn_avg_zscore_dist2cl_centroid_util.R")   # NOTE: not used for the final results
 
 ind.res = 4; 
 cl.df.all = list("",sc.df.v9,st.df.v9,cl.df)

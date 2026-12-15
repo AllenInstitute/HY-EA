@@ -1,4 +1,7 @@
 # HY_EA_Rev_Fig_S9_scVI_post.R
+# SUPERSEDED in the final revision; kept for the record only (see superseded/README.md).
+# This version read the labels from pred_df.csv of an earlier scVI run (HYEA_v4). The final
+# confusion matrices use the Step_4 RF labels: R/HY_EA_Rev_Fig_S9_10_v1.R.
 # Extended Data Figs 7-8: confusion matrices of published annotations vs. RF-transferred labels after scVI integration.
 #
 # Part of the HY-EA analysis code (Allen Institute; MATLAB + R) accompanying
